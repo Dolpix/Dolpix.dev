@@ -17,7 +17,7 @@
   letter-spacing: .04em;
   font-size: 15px;
 }
-.brand span { color: var(--gold); }
+.brand span { color: var(--crimson); }
 
 .nav { margin-left: auto; display: flex; gap: 4px; }
 
@@ -32,7 +32,7 @@
 }
 
 .nav i,
-.bar-cta i { font-style: normal; font-size: 10px; color: var(--gold); }
+.bar-cta i { font-style: normal; font-size: 10px; color: var(--crimson); }
 
 .nav a:hover,
 .nav a.on { border-color: var(--paper); }

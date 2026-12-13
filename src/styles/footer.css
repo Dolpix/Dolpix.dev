@@ -11,7 +11,7 @@
 }
 
 .foot a { margin-left: auto; color: var(--paper); }
-.foot a:hover { color: var(--gold); }
+.foot a:hover { color: var(--crimson); }
 
 @media (max-width: 900px) {
   .foot { padding: 20px; }
