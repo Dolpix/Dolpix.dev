@@ -1,8 +1,12 @@
-const button = document.querySelector('#wave');
-const count = document.querySelector('#waves');
-let waves = 0;
+import './styles/index.css';
+import { initMarbleBanner } from './ui/marble-banner.js';
+import { initHeroMenu } from './ui/hero-menu.js';
+import { initHeaderNav } from './ui/header-nav.js';
+import { initClock } from './ui/clock.js';
 
-button.addEventListener('click', () => {
-  waves += 1;
-  count.textContent = waves;
-});
+const $ = selector => document.querySelector(selector);
+
+initMarbleBanner($('#marble'));
+initHeroMenu($('.menu-nav'), $('.hero'));
+initHeaderNav($('.nav'));
+initClock($('#clock'));

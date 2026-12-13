@@ -1,0 +1,32 @@
+.menu {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 4vw;
+  padding: 40px 0 0 10px;
+}
+
+.menu-nav {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid var(--ink);
+}
+
+.menu-nav a {
+  padding: 3px 10px;
+  font-size: clamp(18px, 1.6vw, 26px);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  transition: background .12s, color .12s;
+}
+.menu-nav a.on { background: var(--ink); color: var(--paper); }
+
+@media (max-width: 900px) {
+  .menu { grid-template-columns: 1fr; padding: 28px 0 0 4px; }
+}

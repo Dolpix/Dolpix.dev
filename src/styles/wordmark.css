@@ -1,0 +1,21 @@
+.wordmark {
+  align-self: end;
+  justify-self: end;
+  display: flex;
+  margin: 0 0 -.06em;
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  font-size: clamp(72px, 15vw, 280px);
+  line-height: .78;
+  letter-spacing: -.03em;
+  user-select: none;
+}
+
+.wordmark .hollow {
+  color: transparent;
+  -webkit-text-stroke: 3px var(--ink);
+}
+
+@media (max-width: 900px) {
+  .wordmark { justify-self: start; font-size: 18.5vw; }
+}

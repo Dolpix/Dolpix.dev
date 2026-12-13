@@ -1,0 +1,30 @@
+.rail {
+  position: fixed;
+  bottom: 0;
+  width: var(--rail);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+.rail-left { left: 0; }
+.rail-right { right: 0; }
+
+.rail a { display: grid; place-items: center; transition: opacity .15s, transform .15s; }
+.rail a:hover { opacity: .6; transform: translateY(-2px); }
+.rail img { display: block; width: 22px; height: 22px; }
+
+.rail .email {
+  writing-mode: vertical-rl;
+  letter-spacing: .14em;
+  text-transform: none;
+}
+
+.rail-line { width: 1px; height: 16vh; background: currentColor; }
+
+@media (max-width: 900px) {
+  .rail { display: none; }
+}

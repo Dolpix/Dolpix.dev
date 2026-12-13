@@ -4,26 +4,80 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dolpix</title>
+    <meta name="description" content="Dolpix: games, shaders, pixel art and 3D." />
     <link rel="icon" type="image/svg+xml" href="/dolpix-icon.svg?v=2" />
     <link rel="icon" type="image/png" href="/dolpix-icon.png?v=2" />
     <link rel="apple-touch-icon" href="/dolpix-icon.png?v=2" />
-    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
   </head>
   <body>
-    <main>
-      <h1>Dolpix</h1>
-      <p class="tagline">Artist and maker.</p>
-      <p>
-        I make games, shaders, pixel art and 3D things.
-        This is where I'll put the stuff I'm working on.
-      </p>
-      <ul>
-        <li>Trail Warden, a voxel survival game in Rust and Bevy</li>
-        <li>Shaders and sky rendering experiments</li>
-        <li>Pixel art and Blender models</li>
-      </ul>
-      <button id="wave">Wave back 👋 <span id="waves">0</span></button>
+    <header class="bar">
+      <a class="brand" href="#top" aria-label="Dolpix home">DOLPIX<span>.DEV</span></a>
+      <nav class="nav mono" aria-label="Sections">
+        <a href="#work"><i>01</i>Work</a>
+        <a href="#art"><i>02</i>Art</a>
+        <a href="#lab"><i>03</i>Lab</a>
+        <a href="#about"><i>04</i>About</a>
+      </nav>
+      <a class="bar-cta mono" href="#contact"><i>05</i>Contact ↗</a>
+    </header>
+
+    <aside class="rail rail-left" aria-label="Social links">
+      <a href="#" aria-label="YouTube"><img src="/icons/youtube.svg" alt="" /></a>
+      <a href="#" aria-label="LinkedIn"><img src="/icons/linkedin.svg" alt="" /></a>
+      <a href="#" aria-label="GitHub"><img src="/icons/github.svg" alt="" /></a>
+      <span class="rail-line"></span>
+    </aside>
+
+    <aside class="rail rail-right mono" aria-label="Email">
+      <a class="email" href="#contact">hello@dolpix.dev</a>
+      <span class="rail-line"></span>
+    </aside>
+
+    <main id="top">
+      <section class="hero" aria-label="Intro">
+        <div class="banner">
+          <canvas id="marble" aria-hidden="true"></canvas>
+        </div>
+        <div class="menu">
+          <nav class="menu-nav" aria-label="Main">
+            <a href="#work" class="on">Work</a>
+            <a href="#art">Art</a>
+            <a href="#lab">Lab</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <h1 class="wordmark" aria-label="Dolpix"><span>DOL</span><span class="hollow">PIX</span></h1>
+        </div>
+      </section>
+
+      <div class="space" aria-hidden="true">
+        <span id="work"></span>
+        <span id="art"></span>
+        <span id="lab"></span>
+        <span id="about"></span>
+      </div>
+
+      <section id="contact" class="contact">
+        <h2><span>05.</span>Contact</h2>
+        <p>I'd love to hear from you. Whether it's a project, a job, or just a chat, feel free to get in touch.</p>
+        <div class="contact-btns">
+          <a class="btn" href="mailto:hello@dolpix.dev">Email</a>
+          <a class="btn" href="#">LinkedIn</a>
+          <a class="btn" href="#">GitHub</a>
+        </div>
+      </section>
     </main>
+
+    <footer class="foot mono">
+      <span>End of transmission</span>
+      <span>© 2026 Dolpix</span>
+      <span id="clock">--:--:--</span>
+      <a href="#top">Top ↑</a>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

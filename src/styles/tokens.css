@@ -1,0 +1,19 @@
+:root {
+  --paper: #e7e6e3;
+  --ink: #111114;
+  --crimson: #bf2640;
+  --navy: #17172f;
+  --gold: #f2b51c;
+  --muted: #c9c7c2;
+  --faint: #8d8a94;
+
+  --rail: clamp(40px, 4vw, 64px);
+  --bar-h: 60px;
+
+  --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@media (max-width: 900px) {
+  :root { --rail: 0px; --bar-h: 56px; }
+}
