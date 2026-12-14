@@ -8,6 +8,7 @@ import { initClock } from './ui/clock.js';
 import { initCursor } from './ui/cursor.js';
 import { lockStageHeight } from './ui/stage-lock.js';
 import { initMotionButton } from './ui/motion-button.js';
+import { initVersion } from './ui/version.js';
 
 const $ = selector => document.querySelector(selector);
 
@@ -20,3 +21,4 @@ initHeaderNav($('.nav'));
 initClock($('#clock'));
 initCursor($('.cursor'));
 initMotionButton($('.motion'));
+initVersion($('#version'));

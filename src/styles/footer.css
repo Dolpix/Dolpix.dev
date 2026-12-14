@@ -11,6 +11,7 @@
 
 .foot a { margin-left: auto; color: var(--fg); }
 .foot a:hover { color: var(--accent); }
+.foot .version { color: var(--faint); letter-spacing: .08em; }
 
 @media (max-width: 900px) {
   .foot { padding: 20px; }
