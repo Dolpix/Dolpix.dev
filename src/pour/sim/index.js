@@ -1,9 +1,10 @@
 import { pickFormats } from './formats.js';
 import { createSingle, createSwap } from './buffers.js';
 import { createPasses } from './passes.js';
+import { createProbe } from './probe.js';
+import { setBodies } from '../bodies.js';
 
 const MAX_STEP = 1 / 30;
-const NO_GRAVITY = { force: [0, 0], spin: 0 };
 
 export const createSim = (gl, s) => {
   const formats = pickFormats(gl);
@@ -14,6 +15,7 @@ export const createSim = (gl, s) => {
   const pressure = createSwap(gl, formats.scalar);
   const divergence = createSingle(gl, formats.scalar);
   const offset = createSwap(gl, formats.offset);
+  const probe = createProbe(gl, passes, formats.offset);
   let width = 0, height = 0;
 
   const resize = aspect => {
@@ -25,8 +27,9 @@ export const createSim = (gl, s) => {
     [velocity, pressure, divergence, offset].forEach(buffer => buffer.resize(width, height));
   };
 
-  const stir = (dt, frameDt, stroke, slosh, grav) => {
+  const stir = (dt, frameDt, stroke, slosh, grav, bodies) => {
     const u = passes.prepare('velocity');
+    setBodies(gl, u, bodies);
     gl.uniform3f(u('uGrav'), grav.force[0], grav.force[1], grav.spin);
     gl.uniform2f(u('uSlosh'), slosh[0], slosh[1]);
     gl.uniform1f(u('uDt'), dt);
@@ -40,12 +43,12 @@ export const createSim = (gl, s) => {
     gl.uniform2f(u('uForce'), dx * limit, dy * limit);
   };
 
-  const step = (frameDt, stroke, slosh = [0, 0], grav = NO_GRAVITY) => {
+  const step = (frameDt, stroke, slosh, grav, bodies) => {
     const dt = Math.min(MAX_STEP, frameDt);
     if (dt <= 0) return;
     gl.viewport(0, 0, width, height);
 
-    stir(dt, frameDt, stroke, slosh, grav);
+    stir(dt, frameDt, stroke, slosh, grav, bodies);
     passes.run('velocity', velocity, { uVel: velocity }, width, height);
     passes.run('divergence', divergence, { uVel: velocity }, width, height);
     for (let i = 0; i < s.simIterations; i++) {
@@ -58,6 +61,7 @@ export const createSim = (gl, s) => {
     gl.uniform1f(u('uRelax'), Math.exp(-dt / s.memory));
     gl.uniform1f(u('uSmooth'), 1 - Math.exp(-dt * s.smooth));
     passes.run('offset', offset, { uVel: velocity, uOffset: offset }, width, height);
+    probe.sample(velocity, bodies, width, height);
   };
 
   const bind = unit => {
@@ -65,5 +69,5 @@ export const createSim = (gl, s) => {
     gl.bindTexture(gl.TEXTURE_2D, offset.read());
   };
 
-  return { resize, step, bind };
+  return { resize, step, bind, flow: probe.flow };
 };

@@ -12,6 +12,8 @@ import { createTilt } from './tilt.js';
 import { createGyro } from './gyro.js';
 import { createQuality } from './quality.js';
 import { createBlank } from './sim/blank.js';
+import { createLight } from './light.js';
+import { IDLE_FLOATERS, setBodies } from './bodies.js';
 
 export { PALETTES } from './palettes.js';
 
@@ -32,6 +34,8 @@ export function createPour(canvas, options = {}) {
   const gyro = createGyro(s);
   const quality = createQuality(s);
   const sim = createSim(gl, s) ?? createBlank(gl);
+  const light = createLight(s);
+  let floaters = IDLE_FLOATERS;
 
   gl.useProgram(field);
   setFieldLook(gl, fieldU, s);
@@ -63,15 +67,16 @@ export function createPour(canvas, options = {}) {
   new ResizeObserver(resize).observe(canvas);
   resize();
 
-  let flow = 0, light = 0;
+  let flow = 0, glow = 0;
   startLoop(canvas, s.fps, (dt, reduced) => {
     if (reduced && !dirty) return;
     if (quality.tick(dt)) resize();
     const motion = gyro.update(dt);
-    sim.step(dt, pointer.stroke(), scroll.update(dt), motion);
+    const bodies = floaters.step(dt, sim.flow(), width / height);
+    sim.step(dt, pointer.stroke(), scroll.update(dt), motion, bodies);
     sim.bind(OFFSET_UNIT);
     flow += dt * s.speed;
-    light += dt;
+    glow += dt;
     gl.viewport(0, 0, width, height);
 
     targets.write();
@@ -83,11 +88,19 @@ export function createPour(canvas, options = {}) {
     targets.read();
     gl.useProgram(shade);
     gl.uniform2f(shadeU('uRes'), width, height);
-    gl.uniform1f(shadeU('uT'), light);
-    gl.uniform2fv(shadeU('uTilt'), tilt.update(dt, motion.aim));
+    const lean = tilt.update(dt, motion.aim);
+    gl.uniform1f(shadeU('uT'), glow);
+    gl.uniform2fv(shadeU('uTilt'), lean);
+    setBodies(gl, shadeU, bodies);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    floaters.render(light.update(glow, lean));
     dirty = false;
   });
 
-  return { setPalette, time: () => flow };
+  const attach = source => {
+    floaters = source;
+    dirty = true;
+  };
+
+  return { setPalette, attach, time: () => flow };
 }

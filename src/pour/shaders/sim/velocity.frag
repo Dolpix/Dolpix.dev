@@ -7,6 +7,8 @@ uniform vec3 uGrav;
 uniform vec4 uStroke;
 uniform float uDt, uDamp, uRadius, uPull;
 
+#include "bodies"
+
 void main(){
   vec2 asp = vec2(uSize.x/uSize.y, 1.);
   vec2 uv = gl_FragCoord.xy/uSize;
@@ -24,6 +26,13 @@ void main(){
   float gx = .6 + .55*sin(p.y*5.3 + uSlosh.y*1.3) + .3*sin(p.y*11.9 - uSlosh.y + p.x*2.);
   float gy = .6 + .55*sin(p.x*5.9 - uSlosh.y*1.1) + .3*sin(p.x*12.3 + uSlosh.y*1.4 + p.y*2.);
   v += uDt*(uGrav.xy*vec2(gx, gy) + uGrav.z*vec2(-p.y, p.x));
+
+  for(int i = 0; i < 4; i++){
+    if(i >= uCount) break;
+    vec2 r = p - uBody[i].xy;
+    float hold = (1. - smoothstep(uBody[i].z*.8, uBody[i].z*1.25, length(r)))*uBodyV[i].w;
+    v = mix(v, uBodyV[i].xy + uBodyV[i].z*vec2(-r.y, r.x), hold);
+  }
 
   vec2 e = min(uv, 1. - uv)*uSize;
   o = vec4(v*smoothstep(0., 3., min(e.x, e.y)), 0., 1.);

@@ -1,3 +1,5 @@
+import { NO_FLOW } from '../bodies.js';
+
 export const createBlank = gl => {
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -8,6 +10,7 @@ export const createBlank = gl => {
   return {
     resize: () => {},
     step: () => {},
+    flow: () => NO_FLOW,
     bind: unit => {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, texture);

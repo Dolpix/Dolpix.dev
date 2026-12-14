@@ -10,6 +10,7 @@ import { lockStageHeight } from './ui/stage-lock.js';
 import { initMotionButton } from './ui/motion-button.js';
 import { initVersion } from './ui/version.js';
 import { initGreeting } from './ui/greeting.js';
+import { initFloaters } from './ui/floaters.js';
 import { startAtTop } from './ui/scroll-top.js';
 
 const $ = selector => document.querySelector(selector);
@@ -19,6 +20,7 @@ lockStageHeight($('.stage'));
 const pour = initPourBanner($('#pour'));
 const hud = initHud($('.stage'), pour);
 initPaletteKeys(pour, hud.showPalette);
+initFloaters($('.stage'), pour);
 initHeroMenu($('.menu-nav'), $('.hero'));
 initHeaderNav($('.nav'));
 initClock($('#clock'));

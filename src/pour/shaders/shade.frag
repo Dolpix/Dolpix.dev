@@ -5,6 +5,9 @@ uniform sampler2D uCol, uAux, uGlitTex;
 uniform vec2 uRes, uTilt;
 uniform float uTiltK;
 uniform float uT, uRelief, uGloss, uRough, uGlare, uIrid, uDrift, uGlitter;
+uniform float uRim, uRimGlint, uShadow, uShadowReach, uRipple;
+
+#include "bodies"
 
 float height(ivec2 p){
   vec4 a = texelFetch(uAux, clamp(p, ivec2(0), ivec2(uRes) - 1), 0);
@@ -52,6 +55,30 @@ void main(){
 
   float twinkle = .5 + .5*sin(uT*1.7 + glit.y*60. + dot(l.xy, vec2(20.,13.)));
   c += glit.x*twinkle*uGlitter*mix(col*2.2, vec3(1.,.9,.7), .4);
+
+  float near = 1e3, wet = 0., shade = 0., wave = 0.;
+  for(int i = 0; i < 4; i++){
+    if(i >= uCount) break;
+    vec4 st = uBodyS[i];
+    float d = bodyDist(i, uv);
+    if(d < near){ near = d; wet = uBodyV[i].w; }
+    float lift = st.w*.6;
+    float soft = .02 + st.w*.12;
+    float sd = bodyDist(i, uv + l.xy*(uShadowReach*st.z + lift)/l.z);
+    shade = max(shade, (1. - smoothstep(-soft, soft, sd))/(1. + st.w*3.));
+    float ring = d - st.y*.22;
+    wave += sin(ring*90.)*exp(-ring*ring*900. - st.y*2.4)*step(0., d);
+  }
+  if(uCount > 0){
+    vec2 away = vec2(dFdx(near), dFdy(near));
+    away /= max(length(away), 1e-5);
+    float climb = exp(-max(near, 0.)/uRim)*wet;
+    vec3 nm = normalize(vec3(away*(climb*1.4 + wave*uRipple), 1.));
+    c *= 1. - uShadow*shade;
+    c *= 1. + (dot(nm, l) - l.z)*1.7;
+    c *= 1. - .4*exp(-max(near, 0.)/(uRim*.22))*wet;
+    c += (pow(max(dot(nm, hv), 0.), 70.)*uRimGlint + .25*max(wave, 0.)*uRipple)*(climb + abs(wave));
+  }
 
   c = c/(1. + max(c - 1., 0.)*.6);
   o = vec4(clamp(c, 0., 1.), 1.);

@@ -36,6 +36,10 @@
 }
 
 .scan {
+  z-index: 46;
+  pointer-events: none;
+  font-size: 10px;
+  line-height: 1.5;
   top: 24px;
   right: 24px;
   display: flex;
