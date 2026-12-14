@@ -3,8 +3,13 @@
 @import './header.css';
 @import './rails.css';
 @import './hero.css';
-@import './menu.css';
+@import './hud.css';
 @import './wordmark.css';
+@import './deck.css';
+@import './menu.css';
+@import './intro.css';
+@import './plate.css';
 @import './space.css';
 @import './contact.css';
 @import './footer.css';
+@import './cursor.css';

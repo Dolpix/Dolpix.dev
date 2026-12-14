@@ -1,0 +1,38 @@
+.plate {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  font-size: 10px;
+}
+
+.barcode {
+  height: 40px;
+  background: var(--fg);
+  mask: url('/graphics/barcode-sys.svg') left center / 100% 100% no-repeat;
+}
+
+.plate dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 14px;
+  margin: 0;
+}
+.plate dt { color: var(--faint); }
+.plate dd { margin: 0; }
+
+.plate-foot { display: flex; align-items: center; gap: 12px; }
+
+.chevrons { display: flex; gap: 2px; color: var(--accent); }
+.chevrons i {
+  width: 12px;
+  height: 14px;
+  background: currentColor;
+  clip-path: polygon(0 0, 50% 0, 100% 50%, 50% 100%, 0 100%, 50% 50%);
+}
+
+.stripes { flex: 1; height: 14px; color: var(--line); background: var(--stripes); }
+
+@media (max-width: 900px) {
+  .barcode { max-width: 320px; }
+}

@@ -4,14 +4,13 @@
   flex-wrap: wrap;
   gap: 28px;
   padding: 22px calc(var(--rail) + 40px);
-  background: var(--ink);
-  border-top: 1px solid #26262b;
+  border-top: 1px solid var(--line);
   color: var(--faint);
   font-size: 10px;
 }
 
-.foot a { margin-left: auto; color: var(--paper); }
-.foot a:hover { color: var(--crimson); }
+.foot a { margin-left: auto; color: var(--fg); }
+.foot a:hover { color: var(--accent); }
 
 @media (max-width: 900px) {
   .foot { padding: 20px; }

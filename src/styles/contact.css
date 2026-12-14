@@ -1,7 +1,6 @@
 .contact {
   padding: 18vh 24px 20vh;
-  background: var(--ink);
-  color: var(--paper);
+  border-top: 1px solid var(--line);
   text-align: center;
 }
 
@@ -16,7 +15,7 @@
   margin-right: .2em;
   font-family: var(--f-mono);
   font-weight: 600;
-  color: var(--crimson);
+  color: var(--accent);
 }
 
 .contact p {
@@ -39,14 +38,14 @@
 .btn {
   min-width: 170px;
   padding: 14px 26px;
-  border: 2px solid var(--paper);
+  border: 2px solid var(--fg);
   font-family: var(--f-mono);
   font-size: 18px;
   font-weight: 600;
   letter-spacing: .02em;
   transition: background .15s, color .15s;
 }
-.btn:hover { background: var(--paper); color: var(--ink); }
+.btn:hover { background: var(--fg); color: var(--bg); }
 
 @media (max-width: 900px) {
   .btn { min-width: 0; flex: 1 1 100%; }

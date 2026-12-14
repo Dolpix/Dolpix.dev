@@ -1,0 +1,80 @@
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.hud::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cpath d='M64 58v12M58 64h12' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E") center / 128px 128px;
+  mix-blend-mode: difference;
+  opacity: .7;
+}
+
+.corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0 solid #fff;
+  mix-blend-mode: difference;
+}
+.corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+.corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+.corner.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+.corner.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+.chip {
+  position: absolute;
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.scan {
+  top: 24px;
+  right: 24px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 8px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 600;
+}
+.qr {
+  width: 64px;
+  height: 64px;
+  background: var(--bg);
+  mask: url('/graphics/qr-dolpix.svg') center / contain no-repeat;
+}
+.scan span { writing-mode: vertical-rl; transform: rotate(180deg); line-height: 1.3; }
+
+.hazard {
+  position: absolute;
+  right: 24px;
+  bottom: 92px;
+  width: 168px;
+  height: 22px;
+  color: var(--bg);
+  background: var(--stripes);
+}
+
+.readout {
+  right: 24px;
+  bottom: 24px;
+  width: 168px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 12px;
+}
+.readout dt { color: var(--faint); }
+.readout dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .scan, .hazard, .readout { display: none; }
+}

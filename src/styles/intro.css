@@ -1,0 +1,33 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.intro p { margin: 0; }
+
+.label { color: var(--faint); font-size: 10px; }
+.label b {
+  margin-right: 8px;
+  padding: 1px 6px;
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.hello {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 112;
+  font-size: clamp(26px, 3vw, 50px);
+  line-height: 1.02;
+  letter-spacing: -.01em;
+}
+
+.blurb {
+  max-width: 52ch;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  text-wrap: pretty;
+}

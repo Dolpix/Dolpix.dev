@@ -1,21 +1,27 @@
 .wordmark {
-  align-self: end;
-  justify-self: end;
+  position: absolute;
+  left: clamp(14px, 1.8vw, 30px);
+  bottom: clamp(12px, 1.6vw, 26px);
   display: flex;
-  margin: 0 0 -.06em;
+  margin: 0;
+  color: var(--bg);
   font-weight: 900;
   font-variation-settings: 'wdth' 125;
-  font-size: clamp(72px, 15vw, 280px);
-  line-height: .78;
+  font-size: clamp(60px, 12.6vw, 240px);
+  line-height: .74;
   letter-spacing: -.03em;
   user-select: none;
+  pointer-events: none;
 }
 
 .wordmark .hollow {
+  margin-left: .03em;
   color: transparent;
-  -webkit-text-stroke: 3px var(--ink);
+  letter-spacing: .035em;
+  -webkit-text-stroke: 5px var(--bg);
 }
 
 @media (max-width: 900px) {
-  .wordmark { justify-self: start; font-size: 18.5vw; }
+  .wordmark { font-size: 16.5vw; }
+  .wordmark .hollow { -webkit-text-stroke-width: 3px; }
 }

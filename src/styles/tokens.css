@@ -1,16 +1,22 @@
 :root {
-  --paper: #e7e6e3;
-  --ink: #111114;
-  --crimson: #bf2640;
-  --navy: #17172f;
-  --muted: #c9c7c2;
-  --faint: #8d8a94;
+  color-scheme: dark;
+
+  --bg: #0a0a0c;
+  --panel: #121215;
+  --fg: #ecebe6;
+  --muted: #a8a6a0;
+  --faint: #6c6a73;
+  --line: #2b2b31;
+  --accent: #5cd6ff;
 
   --rail: clamp(40px, 4vw, 64px);
   --bar-h: 60px;
+  --cut: 10px;
 
   --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --stripes: repeating-linear-gradient(-55deg, currentColor 0 7px, transparent 7px 14px);
 }
 
 @media (max-width: 900px) {

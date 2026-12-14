@@ -1,0 +1,19 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  fill: #fff;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity .2s;
+  will-change: transform;
+}
+.cursor.on { opacity: 1; }
+
+.liquid-cursor,
+.liquid-cursor * { cursor: none; }
