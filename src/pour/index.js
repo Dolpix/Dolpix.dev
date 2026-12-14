@@ -7,6 +7,7 @@ import { setFieldLook, setShadeLook, OFFSET_UNIT } from './uniforms.js';
 import { startLoop } from './loop.js';
 import { createPointer } from './pointer.js';
 import { createSim } from './sim/index.js';
+import { createScroll } from './scroll.js';
 import { createBlank } from './sim/blank.js';
 
 export { PALETTES } from './palettes.js';
@@ -23,6 +24,7 @@ export function createPour(canvas, options = {}) {
   const shadeU = locator(gl, shade);
   const targets = createTargets(gl);
   const pointer = createPointer(canvas);
+  const scroll = createScroll(s);
   const sim = createSim(gl, s) ?? createBlank(gl);
 
   gl.useProgram(field);
@@ -54,7 +56,7 @@ export function createPour(canvas, options = {}) {
   let flow = 0, light = 0;
   startLoop(canvas, s.fps, (dt, reduced) => {
     if (reduced && !dirty) return;
-    sim.step(dt, pointer.stroke());
+    sim.step(dt, pointer.stroke(), scroll.update(dt));
     sim.bind(OFFSET_UNIT);
     flow += dt * s.speed;
     light += dt;

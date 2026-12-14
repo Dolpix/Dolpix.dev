@@ -27,6 +27,8 @@ export const DEFAULTS = {
   drag: 1.1,
   memory: 18,
   smooth: 4,
+  sloshGain: 2.2,
+  sloshMax: 6,
   fps: 60,
   maxDpr: 2,
 };
