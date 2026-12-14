@@ -9,6 +9,7 @@ import { createPointer } from './pointer.js';
 import { createSim } from './sim/index.js';
 import { createScroll } from './scroll.js';
 import { createTilt } from './tilt.js';
+import { createGyro } from './gyro.js';
 import { createBlank } from './sim/blank.js';
 
 export { PALETTES } from './palettes.js';
@@ -27,6 +28,7 @@ export function createPour(canvas, options = {}) {
   const pointer = createPointer(canvas);
   const scroll = createScroll(s);
   const tilt = createTilt(canvas, s);
+  const gyro = createGyro(s);
   const sim = createSim(gl, s) ?? createBlank(gl);
 
   gl.useProgram(field);
@@ -62,7 +64,8 @@ export function createPour(canvas, options = {}) {
   let flow = 0, light = 0;
   startLoop(canvas, s.fps, (dt, reduced) => {
     if (reduced && !dirty) return;
-    sim.step(dt, pointer.stroke(), scroll.update(dt));
+    const motion = gyro.update(dt);
+    sim.step(dt, pointer.stroke(), scroll.update(dt), motion);
     sim.bind(OFFSET_UNIT);
     flow += dt * s.speed;
     light += dt;
@@ -78,7 +81,7 @@ export function createPour(canvas, options = {}) {
     gl.useProgram(shade);
     gl.uniform2f(shadeU('uRes'), width, height);
     gl.uniform1f(shadeU('uT'), light);
-    gl.uniform2fv(shadeU('uTilt'), tilt.update(dt));
+    gl.uniform2fv(shadeU('uTilt'), tilt.update(dt, motion.aim));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     dirty = false;
   });

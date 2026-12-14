@@ -10,7 +10,11 @@ export const createTilt = (canvas, s) => {
 
   target.addEventListener('pointerleave', () => { aim[0] = aim[1] = 0; });
 
-  const update = dt => {
+  const update = (dt, aimOverride) => {
+    if (aimOverride) {
+      aim[0] = Math.max(-1, Math.min(1, aimOverride[0]));
+      aim[1] = Math.max(-1, Math.min(1, aimOverride[1]));
+    }
     const ease = 1 - Math.exp(-dt * s.tiltEase);
     tilt[0] += (aim[0] - tilt[0]) * ease;
     tilt[1] += (aim[1] - tilt[1]) * ease;

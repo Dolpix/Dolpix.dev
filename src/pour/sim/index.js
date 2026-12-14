@@ -3,6 +3,7 @@ import { createSingle, createSwap } from './buffers.js';
 import { createPasses } from './passes.js';
 
 const MAX_STEP = 1 / 30;
+const NO_GRAVITY = { force: [0, 0], spin: 0 };
 
 export const createSim = (gl, s) => {
   const formats = pickFormats(gl);
@@ -24,8 +25,9 @@ export const createSim = (gl, s) => {
     [velocity, pressure, divergence, offset].forEach(buffer => buffer.resize(width, height));
   };
 
-  const stir = (dt, frameDt, stroke, slosh) => {
+  const stir = (dt, frameDt, stroke, slosh, grav) => {
     const u = passes.prepare('velocity');
+    gl.uniform3f(u('uGrav'), grav.force[0], grav.force[1], grav.spin);
     gl.uniform2f(u('uSlosh'), slosh[0], slosh[1]);
     gl.uniform1f(u('uDt'), dt);
     gl.uniform1f(u('uDamp'), Math.exp(-dt * s.drag));
@@ -38,12 +40,12 @@ export const createSim = (gl, s) => {
     gl.uniform2f(u('uForce'), dx * limit, dy * limit);
   };
 
-  const step = (frameDt, stroke, slosh = [0, 0]) => {
+  const step = (frameDt, stroke, slosh = [0, 0], grav = NO_GRAVITY) => {
     const dt = Math.min(MAX_STEP, frameDt);
     if (dt <= 0) return;
     gl.viewport(0, 0, width, height);
 
-    stir(dt, frameDt, stroke, slosh);
+    stir(dt, frameDt, stroke, slosh, grav);
     passes.run('velocity', velocity, { uVel: velocity }, width, height);
     passes.run('divergence', divergence, { uVel: velocity }, width, height);
     for (let i = 0; i < s.simIterations; i++) {
