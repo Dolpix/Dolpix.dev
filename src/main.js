@@ -7,6 +7,7 @@ import { initHeaderNav } from './ui/header-nav.js';
 import { initClock } from './ui/clock.js';
 import { initCursor } from './ui/cursor.js';
 import { lockStageHeight } from './ui/stage-lock.js';
+import { initMotionButton } from './ui/motion-button.js';
 
 const $ = selector => document.querySelector(selector);
 
@@ -18,3 +19,4 @@ initHeroMenu($('.menu-nav'), $('.hero'));
 initHeaderNav($('.nav'));
 initClock($('#clock'));
 initCursor($('.cursor'));
+initMotionButton($('.motion'));

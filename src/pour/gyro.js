@@ -7,13 +7,19 @@ const toScreen = (x, y) => {
   return [x * c + y * s, -x * s + y * c];
 };
 
-const askPermission = () => {
-  const ask = () => {
-    removeEventListener('touchend', ask);
-    DeviceOrientationEvent.requestPermission().catch(() => {});
-    if (typeof DeviceMotionEvent !== 'undefined') DeviceMotionEvent.requestPermission?.().catch(() => {});
-  };
-  if (DeviceOrientationEvent.requestPermission) addEventListener('touchend', ask);
+export const motionNeedsPermission = () =>
+  typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function';
+
+export const requestMotion = async () => {
+  try {
+    const orientation = await DeviceOrientationEvent.requestPermission();
+    if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) {
+      await DeviceMotionEvent.requestPermission().catch(() => {});
+    }
+    return orientation === 'granted';
+  } catch {
+    return false;
+  }
 };
 
 export const createGyro = s => {
@@ -36,8 +42,6 @@ export const createGyro = s => {
   addEventListener('devicemotion', e => {
     spinRate = (e.rotationRate?.alpha ?? 0) * RAD;
   });
-
-  askPermission();
 
   const update = dt => {
     if (!live || dt <= 0) return state;
