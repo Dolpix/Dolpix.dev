@@ -36,5 +36,8 @@ export const DEFAULTS = {
   gyroSpin: .35,
   fps: 60,
   maxDpr: 2,
+  minScale: .45,
+  slowFrame: 1 / 42,
+  fastFrame: 1 / 56,
   resizeSlack: .2,
 };

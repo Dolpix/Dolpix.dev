@@ -10,6 +10,7 @@ import { createSim } from './sim/index.js';
 import { createScroll } from './scroll.js';
 import { createTilt } from './tilt.js';
 import { createGyro } from './gyro.js';
+import { createQuality } from './quality.js';
 import { createBlank } from './sim/blank.js';
 
 export { PALETTES } from './palettes.js';
@@ -29,6 +30,7 @@ export function createPour(canvas, options = {}) {
   const scroll = createScroll(s);
   const tilt = createTilt(canvas, s);
   const gyro = createGyro(s);
+  const quality = createQuality(s);
   const sim = createSim(gl, s) ?? createBlank(gl);
 
   gl.useProgram(field);
@@ -48,7 +50,7 @@ export function createPour(canvas, options = {}) {
   const slack = matchMedia('(pointer: coarse)').matches ? s.resizeSlack : 0;
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, s.maxDpr);
+    const dpr = Math.min(window.devicePixelRatio || 1, s.maxDpr) * quality.scale();
     const nextWidth = Math.max(2, Math.round(rect.width * dpr));
     const nextHeight = Math.max(2, Math.round(rect.height * dpr));
     if (nextWidth === width && Math.abs(nextHeight - height) <= nextHeight * slack) return;
@@ -64,6 +66,7 @@ export function createPour(canvas, options = {}) {
   let flow = 0, light = 0;
   startLoop(canvas, s.fps, (dt, reduced) => {
     if (reduced && !dirty) return;
+    if (quality.tick(dt)) resize();
     const motion = gyro.update(dt);
     sim.step(dt, pointer.stroke(), scroll.update(dt), motion);
     sim.bind(OFFSET_UNIT);

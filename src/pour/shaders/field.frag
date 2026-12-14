@@ -16,7 +16,8 @@ vec3 bandColor(float band){ return uPal[int(mod(band*5. + floor(uSeed*6.), 6.))]
 float luma(vec3 c){ return dot(c, vec3(.3,.6,.1)); }
 
 void main(){
-  vec2 uv = (gl_FragCoord.xy - .5*uRes)/uRes.y + texture(uOffset, gl_FragCoord.xy/uRes).xy;
+  vec4 off = texture(uOffset, gl_FragCoord.xy/uRes);
+  vec2 uv = (gl_FragCoord.xy - .5*uRes)/uRes.y + off.xy + off.zw;
   vec2 x = advect(uv*uScale + vec2(uSeed*17.3, -uSeed*9.1));
 
   float f = gn(x*.9) + .5*gn(x*2.1 + 4.) + .3*gn(x*4.6 - 7.);
