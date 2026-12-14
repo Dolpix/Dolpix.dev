@@ -9,6 +9,7 @@ import { initCursor } from './ui/cursor.js';
 import { lockStageHeight } from './ui/stage-lock.js';
 import { initMotionButton } from './ui/motion-button.js';
 import { initVersion } from './ui/version.js';
+import { initGreeting } from './ui/greeting.js';
 import { startAtTop } from './ui/scroll-top.js';
 
 const $ = selector => document.querySelector(selector);
@@ -24,3 +25,4 @@ initClock($('#clock'));
 initCursor($('.cursor'));
 initMotionButton($('.motion'));
 initVersion($('#version'));
+initGreeting($('#greeting'));
