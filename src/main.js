@@ -9,9 +9,11 @@ import { initCursor } from './ui/cursor.js';
 import { lockStageHeight } from './ui/stage-lock.js';
 import { initMotionButton } from './ui/motion-button.js';
 import { initVersion } from './ui/version.js';
+import { startAtTop } from './ui/scroll-top.js';
 
 const $ = selector => document.querySelector(selector);
 
+startAtTop();
 lockStageHeight($('.stage'));
 const pour = initPourBanner($('#pour'));
 const hud = initHud($('.stage'), pour);

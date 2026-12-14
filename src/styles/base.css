@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--bar-h); }
+html { overflow-anchor: none; scroll-behavior: smooth; scroll-padding-top: var(--bar-h); }
 
 body {
   margin: 0;
