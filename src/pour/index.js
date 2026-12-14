@@ -8,6 +8,7 @@ import { startLoop } from './loop.js';
 import { createPointer } from './pointer.js';
 import { createSim } from './sim/index.js';
 import { createScroll } from './scroll.js';
+import { createTilt } from './tilt.js';
 import { createBlank } from './sim/blank.js';
 
 export { PALETTES } from './palettes.js';
@@ -25,6 +26,7 @@ export function createPour(canvas, options = {}) {
   const targets = createTargets(gl);
   const pointer = createPointer(canvas);
   const scroll = createScroll(s);
+  const tilt = createTilt(canvas, s);
   const sim = createSim(gl, s) ?? createBlank(gl);
 
   gl.useProgram(field);
@@ -72,6 +74,7 @@ export function createPour(canvas, options = {}) {
     gl.useProgram(shade);
     gl.uniform2f(shadeU('uRes'), width, height);
     gl.uniform1f(shadeU('uT'), light);
+    gl.uniform2fv(shadeU('uTilt'), tilt.update(dt));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     dirty = false;
   });

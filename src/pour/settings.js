@@ -17,6 +17,8 @@ export const DEFAULTS = {
   irid: .55,
   glitter: .35,
   drift: .3,
+  tilt: .8,
+  tiltEase: 5,
   speed: .25,
   simHeight: 256,
   simIterations: 16,

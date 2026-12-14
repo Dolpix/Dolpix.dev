@@ -25,4 +25,5 @@ export const setShadeLook = (gl, u, s) => {
   gl.uniform1f(u('uIrid'), s.irid);
   gl.uniform1f(u('uGlitter'), s.glitter);
   gl.uniform1f(u('uDrift'), s.drift);
+  gl.uniform1f(u('uTiltK'), s.tilt);
 };

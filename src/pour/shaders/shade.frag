@@ -2,7 +2,8 @@
 precision highp float;
 out vec4 o;
 uniform sampler2D uCol, uAux, uGlitTex;
-uniform vec2 uRes;
+uniform vec2 uRes, uTilt;
+uniform float uTiltK;
 uniform float uT, uRelief, uGloss, uRough, uGlare, uIrid, uDrift, uGlitter;
 
 float height(ivec2 p){
@@ -31,14 +32,16 @@ void main(){
   vec2 g = vec2(height(ip + ivec2(1,0)) - height(ip - ivec2(1,0)), height(ip + ivec2(0,1)) - height(ip - ivec2(0,1)))*30.*uRelief;
   vec3 n = normalize(vec3(-g, 1.));
   vec2 uv = (gl_FragCoord.xy - .5*uRes)/uRes.y;
-  vec3 v = normalize(vec3(-uv*.7, 1.));
-  vec3 l = normalize(vec3(cos(uT*.13)*.5*uDrift + .3, sin(uT*.11)*.4*uDrift + .35, .8));
+  vec2 tilt = uTilt*uTiltK;
+  vec3 v = normalize(vec3(-uv*.7 + tilt*.45, 1.));
+  vec3 l = normalize(vec3(cos(uT*.13)*.5*uDrift + .3 - tilt.x*.6, sin(uT*.11)*.4*uDrift + .35 - tilt.y*.6, .8));
   vec3 hv = normalize(l + v);
   float nl = max(dot(n, l), 0.), nv = max(dot(n, v), 1e-3), nh = max(dot(n, hv), 0.);
   float fres = .04 + .96*pow(1. - nv, 5.);
 
   vec3 base = col*(.88 + .14*nl);
-  float th = aux.z + 1.2*(1. - nv) + .5*dot(l.xy, uv) + .12*dot(uv, vec2(.6,.8));
+  vec2 sweep = vec2(.6,.8) + tilt*1.6;
+  float th = aux.z + 1.2*(1. - nv) + .5*dot(l.xy, uv) + .35*dot(uv, sweep) + .3*(tilt.x - tilt.y);
   vec3 ir = .5 + .5*cos(6.2831*(th + vec3(0., .33, .67)));
   vec3 pearl = base*(.7 + .6*ir) + ir*ir*.22*(1. - .5*dot(base, vec3(.3,.6,.1)));
 
