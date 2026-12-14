@@ -12,15 +12,17 @@ import { initVersion } from './ui/version.js';
 import { initGreeting } from './ui/greeting.js';
 import { initFloaters } from './ui/floaters.js';
 import { startAtTop } from './ui/scroll-top.js';
+import { entryWanted, initEntry } from './ui/entry.js';
 
 const $ = selector => document.querySelector(selector);
 
 startAtTop();
 lockStageHeight($('.stage'));
-const pour = initPourBanner($('#pour'));
+const pour = initPourBanner($('#pour'), { held: entryWanted() });
+const entered = initEntry(pour);
 const hud = initHud($('.stage'), pour);
 initPaletteKeys(pour, hud.showPalette);
-initFloaters($('.stage'), pour);
+initFloaters($('.stage'), pour, entered);
 initHeroMenu($('.menu-nav'), $('.hero'));
 initHeaderNav($('.nav'));
 initClock($('#clock'));

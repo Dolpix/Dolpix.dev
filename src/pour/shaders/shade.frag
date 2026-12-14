@@ -6,6 +6,7 @@ uniform vec2 uRes, uTilt;
 uniform float uTiltK;
 uniform float uT, uRelief, uGloss, uRough, uGlare, uIrid, uDrift, uGlitter;
 uniform float uRim, uRimGlint, uShadow, uShadowReach, uRipple;
+uniform float uSpread;
 
 #include "bodies"
 
@@ -81,5 +82,16 @@ void main(){
   }
 
   c = c/(1. + max(c - 1., 0.)*.6);
+
+  float ang = atan(uv.y, uv.x);
+  float wob = .07*sin(ang*3. + uT*.7 + 1.) + .045*sin(ang*7. - uT*1.1) + .02*sin(ang*13. + uT*1.9);
+  float reach = uSpread*(.5*length(vec2(uRes.x/uRes.y, 1.)) + .3)*(1. + wob);
+  float inside = reach - length(uv);
+  float aa = 1.5/uRes.y;
+  float lip = exp(-max(inside, 0.)/.014)*step(0., inside);
+  vec2 dir = uv/max(length(uv), 1e-4);
+  c *= 1. - .45*lip;
+  c += pow(max(dot(dir, normalize(l.xy)), 0.), 3.)*smoothstep(0., .005, inside)*exp(-max(inside, 0.)/.004)*.8;
+  c = mix(vec3(.039, .039, .047), c, smoothstep(-aa, aa, inside));
   o = vec4(clamp(c, 0., 1.), 1.);
 }

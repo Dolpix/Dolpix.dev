@@ -4,6 +4,7 @@ layout(location=0) out vec4 oCol;
 layout(location=1) out vec4 oAux;
 layout(location=2) out vec4 oGlit;
 uniform vec2 uRes;
+uniform float uZoom, uTwist;
 uniform float uT, uSeed, uScale, uSteps, uShear, uSwirl, uLayers, uRings, uCells, uCellSize, uLace;
 uniform vec3 uPal[6];
 uniform sampler2D uOffset;
@@ -17,7 +18,9 @@ float luma(vec3 c){ return dot(c, vec3(.3,.6,.1)); }
 
 void main(){
   vec4 off = texture(uOffset, gl_FragCoord.xy/uRes);
-  vec2 uv = (gl_FragCoord.xy - .5*uRes)/uRes.y + off.xy + off.zw;
+  vec2 p = (gl_FragCoord.xy - .5*uRes)/uRes.y;
+  float ca = cos(uTwist), sa = sin(uTwist);
+  vec2 uv = mat2(ca, sa, -sa, ca)*p*uZoom + off.xy + off.zw;
   vec2 x = advect(uv*uScale + vec2(uSeed*17.3, -uSeed*9.1));
 
   float f = gn(x*.9) + .5*gn(x*2.1 + 4.) + .3*gn(x*4.6 - 7.);

@@ -1,6 +1,6 @@
 export const DEFAULTS = {
   size: .078,
-  introDelay: 1.4,
+  introDelay: .7,
   stagger: .5,
   landSpan: .72,
   landGap: .24,

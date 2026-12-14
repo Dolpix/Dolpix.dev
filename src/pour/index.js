@@ -13,6 +13,7 @@ import { createGyro } from './gyro.js';
 import { createQuality } from './quality.js';
 import { createBlank } from './sim/blank.js';
 import { createLight } from './light.js';
+import { createSpread } from './spread.js';
 import { IDLE_FLOATERS, setBodies } from './bodies.js';
 
 export { PALETTES } from './palettes.js';
@@ -35,6 +36,7 @@ export function createPour(canvas, options = {}) {
   const quality = createQuality(s);
   const sim = createSim(gl, s) ?? createBlank(gl);
   const light = createLight(s);
+  const spread = createSpread(s, s.held);
   let floaters = IDLE_FLOATERS;
 
   gl.useProgram(field);
@@ -75,6 +77,7 @@ export function createPour(canvas, options = {}) {
     const bodies = floaters.step(dt, sim.flow(), width / height);
     sim.step(dt, pointer.stroke(), scroll.update(dt), motion, bodies);
     sim.bind(OFFSET_UNIT);
+    const fill = spread.update(dt);
     flow += dt * s.speed;
     glow += dt;
     gl.viewport(0, 0, width, height);
@@ -83,6 +86,8 @@ export function createPour(canvas, options = {}) {
     gl.useProgram(field);
     gl.uniform2f(fieldU('uRes'), width, height);
     gl.uniform1f(fieldU('uT'), flow);
+    gl.uniform1f(fieldU('uZoom'), fill.zoom);
+    gl.uniform1f(fieldU('uTwist'), fill.twist);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     targets.read();
@@ -90,6 +95,7 @@ export function createPour(canvas, options = {}) {
     gl.uniform2f(shadeU('uRes'), width, height);
     const lean = tilt.update(dt, motion.aim);
     gl.uniform1f(shadeU('uT'), glow);
+    gl.uniform1f(shadeU('uSpread'), fill.reach);
     gl.uniform2fv(shadeU('uTilt'), lean);
     setBodies(gl, shadeU, bodies);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -102,5 +108,5 @@ export function createPour(canvas, options = {}) {
     dirty = true;
   };
 
-  return { setPalette, attach, time: () => flow };
+  return { setPalette, attach, time: () => flow, reveal: spread.start, revealAt: spread.at, skip: spread.finish };
 }

@@ -1,0 +1,3 @@
+.entry .stage { background: var(--bg); }
+
+.entry :is(.bar, .rail, .hud, .scan, .wordmark, .deck, .deck > *):not(.entry-in) { opacity: 0; }
