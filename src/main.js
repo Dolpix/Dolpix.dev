@@ -6,9 +6,11 @@ import { initHeroMenu } from './ui/hero-menu.js';
 import { initHeaderNav } from './ui/header-nav.js';
 import { initClock } from './ui/clock.js';
 import { initCursor } from './ui/cursor.js';
+import { lockStageHeight } from './ui/stage-lock.js';
 
 const $ = selector => document.querySelector(selector);
 
+lockStageHeight($('.stage'));
 const pour = initPourBanner($('#pour'));
 const hud = initHud($('.stage'), pour);
 initPaletteKeys(pour, hud.showPalette);

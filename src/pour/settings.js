@@ -33,4 +33,5 @@ export const DEFAULTS = {
   sloshMax: 6,
   fps: 60,
   maxDpr: 2,
+  resizeSlack: .2,
 };

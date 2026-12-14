@@ -43,11 +43,15 @@ export function createPour(canvas, options = {}) {
   setPalette(s.palette);
 
   let width = 2, height = 2;
+  const slack = matchMedia('(pointer: coarse)').matches ? s.resizeSlack : 0;
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, s.maxDpr);
-    width = canvas.width = Math.max(2, Math.round(rect.width * dpr));
-    height = canvas.height = Math.max(2, Math.round(rect.height * dpr));
+    const nextWidth = Math.max(2, Math.round(rect.width * dpr));
+    const nextHeight = Math.max(2, Math.round(rect.height * dpr));
+    if (nextWidth === width && Math.abs(nextHeight - height) <= nextHeight * slack) return;
+    width = canvas.width = nextWidth;
+    height = canvas.height = nextHeight;
     targets.resize(width, height);
     sim.resize(width / height);
     dirty = true;
