@@ -12,10 +12,11 @@ export const motionNeedsPermission = () =>
 
 export const requestMotion = async () => {
   try {
+    const motion = typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission
+      ? DeviceMotionEvent.requestPermission().catch(() => {})
+      : null;
     const orientation = await DeviceOrientationEvent.requestPermission();
-    if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) {
-      await DeviceMotionEvent.requestPermission().catch(() => {});
-    }
+    motion?.catch(() => {});
     return orientation === 'granted';
   } catch {
     return false;
