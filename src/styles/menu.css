@@ -16,15 +16,7 @@
   transition: background .12s, color .12s;
 }
 
-.menu-nav i {
-  font-family: var(--f-mono);
-  font-style: normal;
-  font-size: 10px;
-  color: var(--faint);
-}
-
 .menu-nav a::after { content: '↗'; margin-left: auto; opacity: 0; }
 
 .menu-nav a.on { background: var(--fg); color: var(--bg); }
-.menu-nav a.on i { color: var(--bg); }
 .menu-nav a.on::after { opacity: 1; }

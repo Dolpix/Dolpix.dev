@@ -31,9 +31,6 @@
   transition: border-color .15s, background .15s, color .15s;
 }
 
-.nav i,
-.bar-cta i { font-style: normal; font-size: 10px; color: var(--accent); }
-
 .nav a:hover,
 .nav a.on { border-color: var(--fg); }
 .nav a.on { background: var(--fg); color: var(--bg); }
@@ -44,7 +41,6 @@
   font-weight: 600;
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
 }
-.bar-cta i { color: var(--bg); }
 .bar-cta:hover { background: var(--accent); color: var(--fg); }
 
 @media (max-width: 900px) {

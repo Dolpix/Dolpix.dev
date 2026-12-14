@@ -11,13 +11,6 @@
   letter-spacing: -.01em;
 }
 
-.contact h2 span {
-  margin-right: .2em;
-  font-family: var(--f-mono);
-  font-weight: 600;
-  color: var(--accent);
-}
-
 .contact p {
   max-width: 48ch;
   margin: 0 auto 40px;
