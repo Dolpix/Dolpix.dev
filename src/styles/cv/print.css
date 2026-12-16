@@ -1,0 +1,18 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html, body { background: #fff; }
+  .bar, .foot, .cursor, .cv-actions, #boot { display: none !important; }
+  #cv { padding: 0; min-height: 0; }
+  .cv-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cv-cols { grid-template-columns: 1fr 58mm; gap: 9mm; }
+}

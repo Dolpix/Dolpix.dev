@@ -1,0 +1,36 @@
+.cv-skill + .cv-skill { margin-top: 3mm; }
+.cv-skill .mono {
+  font-size: 8pt;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cv-skill p { margin: .5mm 0 0; }
+
+.cv-jams {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-jams li {
+  display: grid;
+  gap: .3mm;
+}
+.cv-jams li + li { margin-top: 3mm; }
+.cv-jams span { color: var(--ink-soft); }
+.cv-jams em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cv-main .cv-jams {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4mm;
+}
+.cv-main .cv-jams li + li { margin-top: 0; }
+
+@media (max-width: 720px) {
+  .cv-main .cv-jams { grid-template-columns: 1fr; }
+}

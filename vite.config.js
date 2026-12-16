@@ -14,6 +14,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         blog: resolve(import.meta.dirname, 'blog/index.html'),
+        cv: resolve(import.meta.dirname, 'cv/index.html'),
       },
     },
   },

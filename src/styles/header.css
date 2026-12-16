@@ -54,9 +54,21 @@
 }
 .bar-cta:hover { background: var(--accent); color: var(--fg); }
 
+.bar-ctas { display: flex; gap: 6px; }
+.bar-cta .arrow {
+  width: 1em;
+  height: 1em;
+  align-self: center;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
 @media (max-width: 900px) {
   .bar { padding: 0 16px; }
   .brand-mark { margin-left: -16px; }
   .nav { display: none; }
-  .bar-cta { margin-left: auto; }
+  .bar-ctas { margin-left: auto; }
 }

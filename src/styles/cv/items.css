@@ -1,0 +1,58 @@
+.cv-item + .cv-item { margin-top: 4mm; }
+.cv-item p { margin: 1mm 0 0; }
+
+.cv-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+}
+.cv-line b { font-size: 11pt; }
+.cv-line .mono {
+  flex: none;
+  font-size: 8pt;
+  color: var(--ink-soft);
+}
+
+.cv-sub {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.cv-points {
+  margin: 2mm 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-points li {
+  position: relative;
+  padding-left: 4.5mm;
+}
+.cv-points li + li { margin-top: 1mm; }
+.cv-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 2mm;
+  height: 2mm;
+  background: var(--accent);
+}
+
+.cv-earlier {
+  margin: 4mm 0 0;
+  padding: 3mm 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+.cv-earlier li {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+}
+.cv-earlier li + li { margin-top: 1mm; }
+.cv-earlier .mono {
+  flex: none;
+  font-size: 8pt;
+  color: var(--ink-soft);
+}

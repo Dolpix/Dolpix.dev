@@ -1,0 +1,37 @@
+.cv-mast {
+  margin-bottom: 6mm;
+}
+
+.cv-name {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  font-size: 30pt;
+  line-height: 1;
+  letter-spacing: -.01em;
+}
+.cv-name span {
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--ink);
+}
+
+.cv-titles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4mm;
+  margin: 2.5mm 0 4mm;
+  font-weight: 700;
+  font-size: 11pt;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 5mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 8.5pt;
+  color: var(--ink-soft);
+}

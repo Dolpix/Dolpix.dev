@@ -28,20 +28,9 @@ const point = p => (typeof p === 'string'
   ? `<li>${BULLET}${p}</li>`
   : `<li>${BULLET}<a href="${p.href}" target="_blank" rel="noopener noreferrer">${p.text} ${ARROW}</a></li>`);
 
-const SB_CODE = [
-  ['var ', 'k'], ['db = ', ''], ['new ', 'k'], ['Supabase.Client(url, key);\n', 't'],
-  ['await ', 'k'], ['db.InitializeAsync();\n', ''],
-  ['var ', 'k'], ['top = ', ''], ['await ', 'k'], ['db.From<', ''], ['Score', 't'], ['>()\n', ''],
-  ['    .Order(', ''], ['"points"', 's'], [', Ordering.Descending).Get();', ''],
-].map(([t, c]) => (c ? `<span class="sb-${c}">${t.replace(/</g, '&lt;')}</span>` : t.replace(/</g, '&lt;'))).join('');
-
 const sb = () => html`
   <a class="tile tone-ink supabase" style="grid-area:jx;--i:3" href="${supabase.href}" target="_blank" rel="noopener noreferrer">
     <img class="supabase-bolt" src="${supabase.logo}" alt="" />
-    <span class="sb-code" aria-hidden="true">
-      <span class="sb-bar">supabase-csharp</span>
-      <pre>${SB_CODE}</pre>
-    </span>
     <span class="tile-cap">
       <b class="tile-title">${supabase.title}</b>
       <span class="jam-meta tag">${supabase.text}<span class="jam-go">GitHub ${ARROW}</span></span>
@@ -69,5 +58,5 @@ export const renderJams = () => fill('#jams', html`
     ${ticker(['Experience', 'Role', 'Jams'])}
     ${sb()}
     ${work()}
-    <div class="tile tone-solid" style="grid-area:cv;--i:6"><span class="tile-cap"><span class="tile-label tag">PDF</span><b class="tile-title">CV</b></span></div>
+    <a class="tile tone-solid tile-link" style="grid-area:cv;--i:6" href="/cv/"><span class="tile-cap"><span class="tile-label tag">Read or download</span><b class="tile-title">CV</b></span><span class="tile-go">${ARROW}</span></a>
   </div>`);

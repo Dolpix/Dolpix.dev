@@ -22,9 +22,9 @@
 }
 
 .contact-btns {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(170px, auto));
   justify-content: center;
-  flex-wrap: wrap;
   gap: 18px;
 }
 
@@ -40,6 +40,9 @@
 }
 .btn:hover { background: var(--fg); color: var(--bg); }
 
+.btn-cv { grid-column: 1 / -1; }
+
 @media (max-width: 900px) {
-  .btn { min-width: 0; flex: 1 1 100%; }
+  .contact-btns { grid-template-columns: 1fr; }
+  .btn { min-width: 0; }
 }
