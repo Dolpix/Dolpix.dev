@@ -12,7 +12,7 @@
 
 .cols {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .9fr) minmax(0, 1.05fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   min-height: var(--dh);
 }
 

@@ -18,6 +18,7 @@ export const projects = [
   },
   {
     slug: 'echo-terminal',
+    open: true,
     title: 'Echo Terminal',
     display: 'Echo<br />Terminal',
     status: 'Unity package',

@@ -45,8 +45,8 @@ const panel = (p, i) => {
   const say = p.classified ? cipher : keep;
   const lines = p.classified ? cipherLines : keep;
   return html`
-  <article data-slug="${p.slug}" data-anchor="${p.anchor ?? p.slug}" class="panel theme-${p.theme} layout-${i % 3}${p.tiles.length === 4 && p.link ? ' trio' : ''}${p.tiles.length === 3 && p.link ? ' quad' : ''}${p.classified ? ' classified' : ''}${i ? '' : ' open'}">
-    ${spine({ title: p.spine ?? p.title, foot: p.status }, !i)}
+  <article data-slug="${p.slug}" data-anchor="${p.anchor ?? p.slug}" class="panel theme-${p.theme} layout-${i % 3}${p.tiles.length === 4 && p.link ? ' trio' : ''}${p.tiles.length === 3 && p.link ? ' quad' : ''}${p.classified ? ' classified' : ''}${p.open ? ' open' : ''}">
+    ${spine({ title: p.spine ?? p.title, foot: p.status }, !!p.open)}
     <div class="mosaic">
       <div class="tile tone-pour hero-tile${p.classified ? ' frost' : ''}${p.image ? ' has-image' : ''}" style="grid-area:hero;--i:0${p.image ? `;background-image:url('${p.image}')` : ''}">
         <div class="hero-cap">
