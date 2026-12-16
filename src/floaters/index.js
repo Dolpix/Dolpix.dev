@@ -5,6 +5,11 @@ import { createMesh, poseMesh } from './mesh.js';
 import { createBodies } from './bodies.js';
 import { createInput } from './input.js';
 import { scatter } from './scatter.js';
+import { wrapGlyph } from './glyph.js';
+import { createDock } from './dock.js';
+import { createOpal } from './opal.js';
+
+const TORUS = SHAPES.findIndex(shape => shape.name === 'torus');
 
 export const createFloaters = (stage, pour, options = {}) => {
   const s = { ...DEFAULTS, ...options };
@@ -25,13 +30,21 @@ export const createFloaters = (stage, pour, options = {}) => {
     scene.add(mesh);
   };
 
+  const glyph = wrapGlyph(stage.querySelector('.wordmark > span:not(.hollow)'), 'O');
+  const opal = glyph && createOpal(glyph, s);
+  const dock = glyph && createDock(stage, glyph, s, opal.show);
+
   createInput(stage, bodies);
   scatter(SHAPES.length, stage.offsetWidth / stage.offsetHeight, s).forEach(([x, y], i) => {
     setTimeout(() => spawn(x, y), (s.introDelay + i * s.stagger) * 1000);
   });
 
   pour.attach({
-    step: bodies.step,
+    step: (dt, flow, aspect) => {
+      const data = bodies.step(dt, flow, aspect);
+      dock?.step(bodies.list[TORUS]);
+      return data;
+    },
     render: light => {
       if (!meshes.length) return;
       meshes.forEach((mesh, i) => poseMesh(mesh, bodies.list[i]));

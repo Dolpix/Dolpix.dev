@@ -184,5 +184,5 @@ export function createPour(canvas, options = {}) {
     dirty = true;
   };
 
-  return { setPalette, attach, stop, ready: () => live, time: () => time, reveal: spread.start, revealAt: spread.at, skip: spread.finish };
+  return { setPalette, attach, stop, ready: () => live, time: () => time, reveal: spread.start, retract: spread.retract, revealAt: spread.at, skip: spread.finish };
 }

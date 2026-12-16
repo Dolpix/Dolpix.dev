@@ -1,0 +1,22 @@
+.wordmark .opal-o { position: relative; }
+
+.opal-pour {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% + .12em);
+  height: 100%;
+  clip-path: url(#opal-o-clip);
+  visibility: hidden;
+}
+
+.opal-o.lit .opal-pour { visibility: visible; }
+
+.opal-clip {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.still .opal-pour { display: none; }
