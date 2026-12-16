@@ -4,6 +4,7 @@ import { html, fill } from './dom.js';
 import { spine } from './spine.js';
 import { tile, ticker, tape } from './tile.js';
 import { ARROW } from './arrow.js';
+import { BULLET } from './bullet.js';
 
 const TONES = ['tint', 'pour', 'ink'];
 
@@ -23,8 +24,8 @@ const feature = (j, i) => html`
   </a>`;
 
 const point = p => (typeof p === 'string'
-  ? `<li>${p}</li>`
-  : `<li><a href="${p.href}" target="_blank" rel="noopener noreferrer">${p.text} ${ARROW}</a></li>`);
+  ? `<li>${BULLET}${p}</li>`
+  : `<li>${BULLET}<a href="${p.href}" target="_blank" rel="noopener noreferrer">${p.text} ${ARROW}</a></li>`);
 
 const sb = () => html`
   <a class="tile tone-ink supabase" style="grid-area:jx;--i:3" href="${supabase.href}" target="_blank" rel="noopener noreferrer">
@@ -53,7 +54,7 @@ export const renderJams = () => fill('#jams', html`
   <div class="mosaic m-jams">
     ${featuredJams.map(feature)}
     ${jams.map(jam)}
-    ${ticker(['Experience', 'Role', 'Role', 'Role'])}
+    ${ticker(['Experience', 'Role', 'Jams'])}
     ${sb()}
     ${work()}
     <div class="tile tone-solid" style="grid-area:cv;--i:6"><span class="tile-cap"><span class="tile-label tag">PDF</span><b class="tile-title">CV</b></span></div>

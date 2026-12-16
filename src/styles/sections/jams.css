@@ -58,14 +58,13 @@
   position: relative;
   padding-left: 18px;
 }
-.work-points li::before {
-  content: '';
+.work-points .bullet {
   position: absolute;
   left: 0;
-  top: .62em;
-  width: 8px;
-  height: 2px;
-  background: var(--c);
+  top: .5em;
+  width: 9px;
+  height: 10px;
+  fill: var(--c);
 }
 .work-points a { display: inline-flex; align-items: center; gap: .4em; color: var(--fg); }
 .work-points a:hover,
