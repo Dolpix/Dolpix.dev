@@ -1,5 +1,6 @@
 import { steam } from '../content/steam.js';
 import { posts } from '../content/posts.js';
+import { about } from '../content/about.js';
 import { html, fill } from './dom.js';
 import { spine } from './spine.js';
 import { ticker } from './tile.js';
@@ -18,6 +19,7 @@ export const renderAbout = () => fill('#about', html`
   ${spine({ title: 'Kieran', foot: 'About' })}
   <div class="mosaic m-about">
     <div class="tile tone-pour hero-tile" style="grid-area:bio;--i:0">
+      ${about.portrait ? `<img class="about-portrait" src="${about.portrait}" alt="" />` : ''}
       <div class="hero-cap">
         <h3>I make<br />games</h3>
         <p class="tag">I'll write something good here at some point. But its placeholder text right now.</p>

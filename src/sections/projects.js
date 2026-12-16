@@ -1,3 +1,4 @@
+import { ARROW } from './arrow.js';
 import { projects } from '../content/projects.js';
 import { html, fill } from './dom.js';
 import { spine } from './spine.js';
@@ -29,6 +30,8 @@ const info = (p, say, lines) => p.tiles.map((t, i) => tile({
   media: t.code ? code(t.code) : '',
   extra: `${t.frost ? ' frost' : ''}${t.code ? ' has-code' : ''}${t.art ? ` art-${t.art}` : ''}`,
   image: t.image,
+  href: t.href,
+  arrow: t.arrow,
 }, i + 1));
 
 const openCap = (p, say) => `<span class="tile-cap"><span class="tile-label tag">${say('Open')}</span><b class="tile-title">${say(p.link)}</b></span>`;
@@ -38,7 +41,7 @@ const linkIcon = p => (p.linkIcon ? `<img class="tile-icon" src="${p.linkIcon}" 
 const linkClass = p => `${p.linkImage ? ' has-image' : ''}${p.linkArt ? ` art-${p.linkArt}` : ''}`;
 
 const openTile = (p, say) => p.linkHref
-  ? `<a class="tile tone-solid tile-link${linkClass(p)}" style="grid-area:f;--i:6${p.linkImage ? `;background-image:url('${p.linkImage}')` : ''}" href="${p.linkHref}" target="_blank" rel="noopener noreferrer">${linkIcon(p)}${openCap(p, say)}</a>`
+  ? `<a class="tile tone-solid tile-link${linkClass(p)}" style="grid-area:f;--i:6${p.linkImage ? `;background-image:url('${p.linkImage}')` : ''}" href="${p.linkHref}" target="_blank" rel="noopener noreferrer">${linkIcon(p)}${openCap(p, say)}<span class="tile-go">${ARROW}</span></a>`
   : `<div class="tile tone-solid" style="grid-area:f;--i:6">${openCap(p, say)}</div>`;
 
 const panel = (p, i) => {
@@ -49,6 +52,7 @@ const panel = (p, i) => {
     ${spine({ title: p.spine ?? p.title, foot: p.status }, !!p.open)}
     <div class="mosaic">
       <div class="tile tone-pour hero-tile${p.classified ? ' frost' : ''}${p.image ? ' has-image' : ''}" style="grid-area:hero;--i:0${p.image ? `;background-image:url('${p.image}')` : ''}">
+        ${p.video ? `<video class="tile-video" src="${p.video}" poster="${p.image ?? ''}" data-start="${p.videoStart ?? 0}" data-end="${p.videoEnd ?? ''}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}
         <div class="hero-cap">
           <h3>${lines(p.display)}</h3>
           <ul class="tag">${p.bullets.map(b => `<li>${say(b)}</li>`)}</ul>

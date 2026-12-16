@@ -60,7 +60,7 @@
   fill: none;
   stroke: currentColor;
   stroke-width: 3;
-  stroke-linecap: square;
+  stroke-linecap: butt;
   stroke-linejoin: miter;
 }
 
@@ -77,4 +77,15 @@
   .say { font-size: 17vw; }
   .reach { min-height: 0; flex-wrap: wrap; }
   .reach-links { justify-content: flex-start; }
+}
+
+.about-portrait {
+  position: absolute;
+  top: -16%;
+  left: 44%;
+  width: 165%;
+  height: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  pointer-events: none;
 }

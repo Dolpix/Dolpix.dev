@@ -1,12 +1,18 @@
+import { ARROW } from './arrow.js';
+
 export const tape = (text = 'Redacted', note = 'Data<br />pending') =>
   `<span class="tape"><b>${text}</b><i>${note}</i></span>`;
 
-export const tile = ({ area, tone = 'ink', label, title, body = '', attrs = '', extra = '', image = '', media = '' }, i = 0) => {
+export const tile = ({ area, tone = 'ink', label, title, body = '', attrs = '', extra = '', image = '', media = '', href = '', arrow = '' }, i = 0) => {
   const head = label ? `<span class="tile-label tag">${label}</span>` : '';
   const name = title ? `<b class="tile-title">${title}</b>` : '';
   const pic = image ? `;background-image:url('${image}')` : '';
   const cls = image ? `${extra} has-image` : extra;
-  return `<div class="tile tone-${tone}${cls}" style="grid-area:${area};--i:${i}${pic}" ${attrs}>${media}<span class="tile-cap">${head}${name}${body}</span></div>`;
+  const inner = `${media}<span class="tile-cap">${head}${name}${body}</span>`;
+  const style = `grid-area:${area};--i:${i}${pic}`;
+  return href
+    ? `<a class="tile tile-link tone-${tone}${cls}" style="${style}" href="${href}" target="_blank" rel="noopener noreferrer" ${attrs}>${inner}<span class="tile-go${arrow ? ` ${arrow}` : ''}">${ARROW}</span></a>`
+    : `<div class="tile tone-${tone}${cls}" style="${style}" ${attrs}>${inner}</div>`;
 };
 
 export const ticker = (words, area = 'tick') => {

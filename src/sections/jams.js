@@ -16,9 +16,10 @@ const jam = (j, i) => tile({
 }, i + featuredJams.length);
 
 const feature = (j, i) => html`
-  <a class="tile tone-pour jam-feature" style="grid-area:${j.area};--i:${i};background-image:url('${j.image}')" href="${j.href}" target="_blank" rel="noopener noreferrer">
+  <a class="tile tone-pour jam-feature" style="grid-area:${j.area};--i:${i};background-image:url('${j.image}')${j.crop ? `;background-size:${j.crop.size};background-position:${j.crop.pos}` : ''}" href="${j.href}" target="_blank" rel="noopener noreferrer">
     <span class="tile-cap">
       <b class="tile-title">${j.name}</b>
+      ${j.awards ? `<span class="jam-awards">${j.awards.map(a => `<img src="${a.src}" alt="${a.alt}" />`).join('')}</span>` : ''}
       <span class="jam-meta tag">${j.work}<span class="jam-go">itch.io ${ARROW}</span></span>
     </span>
   </a>`;
@@ -27,16 +28,27 @@ const point = p => (typeof p === 'string'
   ? `<li>${BULLET}${p}</li>`
   : `<li>${BULLET}<a href="${p.href}" target="_blank" rel="noopener noreferrer">${p.text} ${ARROW}</a></li>`);
 
+const SB_CODE = [
+  ['var ', 'k'], ['db = ', ''], ['new ', 'k'], ['Supabase.Client(url, key);\n', 't'],
+  ['await ', 'k'], ['db.InitializeAsync();\n', ''],
+  ['var ', 'k'], ['top = ', ''], ['await ', 'k'], ['db.From<', ''], ['Score', 't'], ['>()\n', ''],
+  ['    .Order(', ''], ['"points"', 's'], [', Ordering.Descending).Get();', ''],
+].map(([t, c]) => (c ? `<span class="sb-${c}">${t.replace(/</g, '&lt;')}</span>` : t.replace(/</g, '&lt;'))).join('');
+
 const sb = () => html`
   <a class="tile tone-ink supabase" style="grid-area:jx;--i:3" href="${supabase.href}" target="_blank" rel="noopener noreferrer">
-    <img class="supabase-logo" src="${supabase.logo}" alt="" />
+    <img class="supabase-bolt" src="${supabase.logo}" alt="" />
+    <span class="sb-code" aria-hidden="true">
+      <span class="sb-bar"><img src="${supabase.logo}" alt="" />supabase-csharp</span>
+      <pre>${SB_CODE}</pre>
+    </span>
     <span class="tile-cap">
       <b class="tile-title">${supabase.title}</b>
       <span class="jam-meta tag">${supabase.text}<span class="jam-go">GitHub ${ARROW}</span></span>
     </span>
   </a>`;
 
-const meta = e => [e.org, e.type, e.dates, e.place].filter(Boolean).map(m => `<span>${m}</span>`).join('');
+const meta = e => [e.type, e.dates, e.place].filter(Boolean).map(m => `<span>${m}</span>`).join('');
 
 const work = () => html`
   <div id="experience" class="tile tone-ink work" style="grid-area:exp;--i:4">

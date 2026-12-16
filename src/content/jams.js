@@ -7,7 +7,11 @@ export const featuredJams = [
     role: 'Programmer',
     work: 'Rhythm minigame',
     href: 'https://nulljamgames.itch.io/rotheart',
-    image: 'https://img.itch.zone/aW1hZ2UvNDk2Mzk2MS8zMDQyMjMxNS5wbmc=/original/eynxfc.png',
+    image: '/jams/rotheart/cover.gif',
+    awards: [
+      { src: '/jams/rotheart/award-honorable.png', alt: 'Honorable mention, Spooktober Visual Novel Jam 2026' },
+      { src: '/jams/rotheart/award-character.png', alt: 'Best character design nominee, Spooktober Visual Novel Jam 2026' },
+    ],
   },
   {
     area: 'j1',
