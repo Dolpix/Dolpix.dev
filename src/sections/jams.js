@@ -17,7 +17,6 @@ const jam = (j, i) => tile({
 const feature = (j, i) => html`
   <a class="tile tone-pour jam-feature" style="grid-area:${j.area};--i:${i};background-image:url('${j.image}')" href="${j.href}" target="_blank" rel="noopener noreferrer">
     <span class="tile-cap">
-      <span class="tile-label tag">${[j.event, j.days && `${j.days} days`, j.role].filter(Boolean).join(' × ')}</span>
       <b class="tile-title">${j.name}</b>
       <span class="jam-meta tag">${j.work}<span class="jam-go">itch.io ${ARROW}</span></span>
     </span>
@@ -31,7 +30,6 @@ const sb = () => html`
   <a class="tile tone-ink supabase" style="grid-area:jx;--i:3" href="${supabase.href}" target="_blank" rel="noopener noreferrer">
     <img class="supabase-logo" src="${supabase.logo}" alt="" />
     <span class="tile-cap">
-      <span class="tile-label tag">${supabase.label}</span>
       <b class="tile-title">${supabase.title}</b>
       <span class="jam-meta tag">${supabase.text}<span class="jam-go">GitHub ${ARROW}</span></span>
     </span>
