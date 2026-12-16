@@ -1,0 +1,80 @@
+.m-about {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(220px, 1.2fr) auto auto auto;
+  grid-template-areas:
+    'bio bio'
+    'tick tick'
+    'steam write'
+    'contact contact';
+}
+
+.steam-list,
+.post-list { margin: 12px 0 0; padding: 0; list-style: none; }
+
+.steam-list { display: grid; gap: 6px; }
+.steam-list li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.steam-list .tag { font-size: 9px; color: var(--muted); }
+.steam-list li > span:last-child { text-align: right; }
+.steam-icon { display: block; width: 20px; height: 20px; object-fit: cover; }
+.steam-icon.blank { box-shadow: inset 0 0 0 1px var(--line); }
+
+.post-list { display: grid; gap: 8px; }
+.post-list li { display: block; font-size: 11px; line-height: 1.35; color: var(--fg); }
+.post-list span { display: block; font-size: 9px; color: var(--c); }
+
+.reach { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.say {
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  font-size: clamp(54px, 6.4vw, 118px);
+  line-height: .76;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+}
+.reach-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.reach-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding: .55em .9em;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: clamp(14px, 1.5vw, 24px);
+  white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease;
+}
+.reach-links a:hover,
+.reach-links a:focus-visible {
+  background: var(--c);
+  color: var(--bg);
+  outline: none;
+}
+.arrow {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+@media (max-width: 900px) {
+  .m-about {
+    grid-template-rows: none;
+    grid-template-areas:
+      'bio bio'
+      'tick tick'
+      'steam steam'
+      'write write'
+      'contact contact';
+  }
+  .say { font-size: 17vw; }
+  .reach { min-height: 0; flex-wrap: wrap; }
+  .reach-links { justify-content: flex-start; }
+}

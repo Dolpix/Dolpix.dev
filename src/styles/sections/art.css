@@ -1,0 +1,20 @@
+.m-art {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(140px, 1.3fr) minmax(110px, 1fr) minmax(110px, 1fr) auto;
+  grid-template-areas:
+    'a0 a0'
+    'a1 a2'
+    'a3 a4'
+    'more more';
+}
+
+@media (max-width: 900px) {
+  .m-art {
+    grid-template-rows: none;
+    grid-template-areas:
+      'a0 a0'
+      'a1 a2'
+      'a3 a4'
+      'more more';
+  }
+}

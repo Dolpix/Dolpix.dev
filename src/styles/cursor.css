@@ -17,3 +17,22 @@
 
 .liquid-cursor,
 .liquid-cursor * { cursor: none; }
+
+.cursor-ring {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  opacity: 0;
+  transform: scale(.6);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity .15s ease, transform .18s cubic-bezier(.2, .8, .2, 1);
+}
+.cursor.hot .cursor-ring,
+.floater-hover .cursor-ring { opacity: 1; transform: scale(1); }
+.cursor.hot.down .cursor-ring,
+.floater-grab .cursor-ring { opacity: 1; transform: scale(.55); transition-duration: .1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-ring { transition: none; }
+}

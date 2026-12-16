@@ -1,0 +1,104 @@
+.mosaic {
+  flex: 1;
+  min-width: 0;
+  display: none;
+  gap: 2px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1.35fr) auto minmax(0, 1fr) minmax(0, .62fr);
+  grid-template-areas:
+    'hero hero hero hero'
+    'tick tick tick tick'
+    'a a b b'
+    'c d e f';
+}
+.panel.open > .mosaic { display: grid; }
+
+.layout-1 > .mosaic {
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto minmax(0, .8fr);
+  grid-template-areas:
+    'hero hero hero a'
+    'hero hero hero b'
+    'tick tick tick tick'
+    'c d e f';
+}
+
+.layout-2 > .mosaic {
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto minmax(0, .8fr);
+  grid-template-areas:
+    'c hero hero hero'
+    'd hero hero hero'
+    'tick tick tick tick'
+    'a b e f';
+}
+
+@media (max-width: 900px) {
+  .mosaic,
+  .layout-1 > .mosaic,
+  .layout-2 > .mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    grid-template-areas:
+      'hero hero'
+      'tick tick'
+      'a b'
+      'c d'
+      'e f';
+  }
+}
+
+@media (min-width: 901px) {
+  .trio > .mosaic { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .trio.layout-0 > .mosaic {
+    grid-template-areas:
+      'hero hero hero hero hero hero hero hero hero hero hero hero'
+      'tick tick tick tick tick tick tick tick tick tick tick tick'
+      'a a a a a a b b b b b b'
+      'c c c c d d d d f f f f';
+  }
+  .trio.layout-1 > .mosaic {
+    grid-template-areas:
+      'hero hero hero hero hero hero hero hero hero a a a'
+      'hero hero hero hero hero hero hero hero hero b b b'
+      'tick tick tick tick tick tick tick tick tick tick tick tick'
+      'c c c c d d d d f f f f';
+  }
+  .trio.layout-2 > .mosaic {
+    grid-template-areas:
+      'a a a hero hero hero hero hero hero hero hero hero'
+      'b b b hero hero hero hero hero hero hero hero hero'
+      'tick tick tick tick tick tick tick tick tick tick tick tick'
+      'c c c c d d d d f f f f';
+  }
+}
+
+@media (max-width: 900px) {
+  .trio > .mosaic {
+    grid-template-areas:
+      'hero hero'
+      'tick tick'
+      'a b'
+      'c d'
+      'f f';
+  }
+}
+
+.panel.quad > .mosaic {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 2fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    'hero hero hero hero'
+    'tick tick tick tick'
+    'a b c f';
+}
+
+@media (max-width: 900px) {
+  .panel.quad > .mosaic {
+    grid-template-rows: none;
+    grid-template-areas:
+      'hero hero'
+      'tick tick'
+      'a b'
+      'c f';
+  }
+}

@@ -6,11 +6,11 @@ import { setBodies } from '../bodies.js';
 
 const MAX_STEP = 1 / 30;
 
-export const createSim = (gl, s) => {
+export const createSim = (gl, s, programs) => {
   const formats = pickFormats(gl);
   if (!formats) return null;
 
-  const passes = createPasses(gl);
+  const passes = createPasses(gl, programs);
   const velocity = createSwap(gl, formats.velocity);
   const pressure = createSwap(gl, formats.scalar);
   const divergence = createSingle(gl, formats.scalar);
@@ -18,9 +18,9 @@ export const createSim = (gl, s) => {
   const probe = createProbe(gl, passes, formats.offset);
   let width = 0, height = 0;
 
-  const resize = aspect => {
-    const nextHeight = s.simHeight;
-    const nextWidth = Math.max(2, Math.round(nextHeight * aspect));
+  const resize = (pixelWidth, pixelHeight) => {
+    const nextHeight = Math.max(2, Math.min(s.simHeight, pixelHeight));
+    const nextWidth = Math.max(2, Math.round(nextHeight * pixelWidth / pixelHeight));
     if (nextWidth === width && nextHeight === height) return;
     width = nextWidth;
     height = nextHeight;

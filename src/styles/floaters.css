@@ -6,7 +6,4 @@
 .stage .hud,
 .stage .wordmark { z-index: 46; }
 
-.cursor path { transition: transform .18s ease-out; }
-.floater-hover .cursor path { transform: scale(1.9); }
-.floater-grab .cursor path { transform: scale(1.3); }
 .floater-grab { user-select: none; }

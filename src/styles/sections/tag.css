@@ -1,0 +1,8 @@
+.tag {
+  font-family: var(--f-display);
+  font-variation-settings: 'wdth' 100;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}

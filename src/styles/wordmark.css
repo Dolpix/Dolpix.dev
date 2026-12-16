@@ -10,7 +10,7 @@
   font-size: clamp(60px, 12.6vw, 240px);
   line-height: .74;
   letter-spacing: -.03em;
-  user-select: none;
+  user-select: text;
   pointer-events: none;
 }
 
@@ -19,6 +19,12 @@
   color: transparent;
   letter-spacing: .035em;
   -webkit-text-stroke: 5px var(--bg);
+}
+
+.wordmark ::selection {
+  background: var(--fg);
+  color: var(--bg);
+  -webkit-text-fill-color: var(--bg);
 }
 
 @media (max-width: 900px) {

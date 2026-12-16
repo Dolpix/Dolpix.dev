@@ -1,10 +1,10 @@
-import { VERT, SIM } from '../shaders.js';
-import { createProgram, locator } from '../program.js';
+import { SIM } from '../shaders.js';
+import { locator } from '../program.js';
 
-export const createPasses = gl => {
+export const createPasses = (gl, programs) => {
   const passes = {};
   Object.entries(SIM).forEach(([name, source]) => {
-    const program = createProgram(gl, VERT, source);
+    const program = programs.add(source);
     passes[name] = { program, u: locator(gl, program) };
   });
 

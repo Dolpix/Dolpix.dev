@@ -3,25 +3,28 @@ precision highp float;
 layout(location=0) out vec4 oCol;
 layout(location=1) out vec4 oAux;
 layout(location=2) out vec4 oGlit;
-uniform vec2 uRes;
-uniform float uZoom, uTwist;
-uniform float uT, uSeed, uScale, uSteps, uShear, uSwirl, uLayers, uRings, uCells, uCellSize, uLace;
+uniform float uSeed, uLayers, uRings, uCells, uCellSize, uLace;
 uniform vec3 uPal[6];
-uniform sampler2D uOffset;
 
 #include "noise"
+#ifdef WARPED
+#include "warped"
+#else
+#include "flowUniforms"
 #include "flow"
+#endif
+#include "rings"
 #include "cells"
 
 vec3 bandColor(float band){ return uPal[int(mod(band*5. + floor(uSeed*6.), 6.))]; }
 float luma(vec3 c){ return dot(c, vec3(.3,.6,.1)); }
 
 void main(){
-  vec4 off = texture(uOffset, gl_FragCoord.xy/uRes);
-  vec2 p = (gl_FragCoord.xy - .5*uRes)/uRes.y;
-  float ca = cos(uTwist), sa = sin(uTwist);
-  vec2 uv = mat2(ca, sa, -sa, ca)*p*uZoom + off.xy + off.zw;
-  vec2 x = advect(uv*uScale + vec2(uSeed*17.3, -uSeed*9.1));
+#ifdef WARPED
+  vec2 x = warped();
+#else
+  vec2 x = warpAt(gl_FragCoord.xy);
+#endif
 
   float f = gn(x*.9) + .5*gn(x*2.1 + 4.) + .3*gn(x*4.6 - 7.);
   float bf = ((f*.9 + .5)*(1. - .7*uRings) + rings(x)*1.5*uRings) * uLayers;

@@ -22,6 +22,7 @@ export const DEFAULTS = {
   speed: .25,
   simHeight: 256,
   simIterations: 16,
+  warp: 2,
   stirRadius: .07,
   stirGain: .55,
   stirMax: 2,

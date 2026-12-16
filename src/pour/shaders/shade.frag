@@ -33,7 +33,7 @@ void main(){
   vec4 aux = texelFetch(uAux, ip, 0);
   vec4 glit = texelFetch(uGlitTex, ip, 0);
 
-  vec2 g = vec2(height(ip + ivec2(1,0)) - height(ip - ivec2(1,0)), height(ip + ivec2(0,1)) - height(ip - ivec2(0,1)))*30.*uRelief;
+  vec2 g = uRelief > 0. ? vec2(height(ip + ivec2(1,0)) - height(ip - ivec2(1,0)), height(ip + ivec2(0,1)) - height(ip - ivec2(0,1)))*30.*uRelief : vec2(0.);
   vec3 n = normalize(vec3(-g, 1.));
   vec2 uv = (gl_FragCoord.xy - .5*uRes)/uRes.y;
   vec2 tilt = uTilt*uTiltK;

@@ -1,0 +1,26 @@
+.mosaic { position: relative; }
+
+.wip-cross {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+
+.deck-x .panel .wip-cross .ticker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200cqmax;
+  padding: 15px 0;
+  background: var(--alert);
+  color: var(--fg);
+  font-size: 20px;
+  font-weight: 800;
+  translate: -50% -50%;
+  rotate: atan2(100cqh, 100cqw);
+}
+.deck-x .panel .wip-cross .ticker + .ticker { rotate: calc(0deg - atan2(100cqh, 100cqw)); }
+.deck-x .panel .wip-cross .ticker + .ticker > div { animation-direction: reverse; }

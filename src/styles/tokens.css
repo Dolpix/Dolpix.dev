@@ -16,6 +16,8 @@
   --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
+  --dh: clamp(640px, calc(100svh - var(--bar-h) - 28px), 980px);
+
   --stripes: repeating-linear-gradient(-55deg, currentColor 0 7px, transparent 7px 14px);
 }
 

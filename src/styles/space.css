@@ -1,7 +1,0 @@
-.space { position: relative; height: 140vh; }
-.space span { position: absolute; left: 0; }
-
-#work { top: 0; }
-#art { top: 25%; }
-#lab { top: 50%; }
-#about { top: 75%; }

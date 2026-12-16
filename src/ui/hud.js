@@ -15,9 +15,15 @@ export const initHud = (stage, pour) => {
 
   stage.addEventListener('pointerleave', () => { inside = false; });
 
+  let seen = true;
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; }).observe(stage);
+
+  const write = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+
   setInterval(() => {
-    flow.textContent = `T+${pad((pour?.time() ?? 0).toFixed(1), 6)}`;
-    ptr.textContent = inside ? `X${unit(x)} Y${unit(y)}` : 'X---- Y----';
+    if (!seen || document.hidden) return;
+    write(flow, `T+${pad((pour?.time() ?? 0).toFixed(1), 6)}`);
+    write(ptr, inside ? `X${unit(x)} Y${unit(y)}` : 'X---- Y----');
   }, 100);
 
   const showPalette = (index, name) => { pal.textContent = `${pad(index + 1, 2)} ${name}`; };

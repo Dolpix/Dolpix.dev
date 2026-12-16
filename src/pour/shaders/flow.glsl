@@ -9,20 +9,15 @@ vec2 vel(vec2 x){
 }
 
 vec2 advect(vec2 x){
-  int n = int(uSteps);
-  float dt = 1.6/float(max(n, 1));
-  for(int i=0;i<48;i++){ if(i>=n) break; x -= vel(x)*dt; }
+  float dt = 1.6/max(uSteps, 1.);
+  for(int i=0;i<STEPS;i++) x -= vel(x)*dt;
   return x;
 }
 
-float rings(vec2 x){
-  vec2 q = x*.5, ip = floor(q);
-  float acc = 0.;
-  for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){
-    vec2 g = ip + vec2(i,j);
-    vec2 c = g + .5 + (h22(g + 3.) - .5)*.85;
-    float d = length(q - c)*(.75 + .7*h21(g + 5.)) + .35*h21(g + 9.);
-    acc += exp(-9.*d);
-  }
-  return -log(acc)/9.;
+vec2 warpAt(vec2 frag){
+  vec4 off = texture(uOffset, frag/uRes);
+  vec2 p = (frag - .5*uRes)/uRes.y;
+  float ca = cos(uTwist), sa = sin(uTwist);
+  vec2 uv = mat2(ca, sa, -sa, ca)*p*uZoom + off.xy + off.zw;
+  return advect(uv*uScale + vec2(uSeed*17.3, -uSeed*9.1));
 }

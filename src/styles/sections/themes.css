@@ -1,0 +1,6 @@
+.theme-orange { --c: #ff6a2b; }
+.theme-blue { --c: var(--accent); --fill: #2f9bd6; }
+.theme-purple { --c: #a47bff; }
+.theme-white { --c: #ecebe6; }
+
+:root { --alert: #e5322d; }

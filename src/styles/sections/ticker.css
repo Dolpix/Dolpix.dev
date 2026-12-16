@@ -1,0 +1,20 @@
+.ticker {
+  position: relative;
+  overflow: hidden;
+  padding: 7px 0;
+  background: var(--bg);
+  color: var(--c);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ticker > div { display: flex; width: max-content; animation: ticker 40s linear infinite; }
+.ticker > div > div { display: flex; align-items: center; }
+.ticker span { margin: 0 18px; }
+.ticker i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker > div { animation: none; }
+}

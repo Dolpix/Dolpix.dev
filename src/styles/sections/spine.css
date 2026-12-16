@@ -1,0 +1,113 @@
+.spine {
+  position: relative;
+  flex: none;
+  display: flex;
+  margin: 0;
+  padding: 16px 9px 14px;
+  border: 0;
+  border-left: 2px solid var(--bg);
+  background: var(--bg);
+  color: var(--c);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease, box-shadow .3s ease;
+}
+
+button.spine { flex-direction: column; }
+
+.grip {
+  align-self: center;
+  flex: none;
+  width: 28px;
+  height: 19px;
+  margin-bottom: 14px;
+  background: repeating-linear-gradient(currentColor 0 3px, transparent 3px 8px);
+  pointer-events: none;
+}
+
+.spine-in {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  writing-mode: vertical-rl;
+}
+
+.spine-text { display: block; min-height: 0; }
+
+.spine-title {
+  display: block;
+  font-weight: 900;
+  font-variation-settings: 'wdth' 125;
+  font-size: min(60px, calc(var(--dh) / 16));
+  line-height: .86;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  word-spacing: .5em;
+  white-space: nowrap;
+}
+
+.spine-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.checker {
+  width: 14px;
+  height: 14px;
+  background: conic-gradient(currentColor 25%, transparent 0 50%, currentColor 0 75%, transparent 0) 0 0 / 7px 7px;
+}
+
+button.spine:hover,
+button.spine:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--c);
+  outline: none;
+}
+.panel.open > .spine {
+  background: var(--fill, var(--c));
+  color: var(--fg);
+  box-shadow: none;
+  cursor: default;
+}
+.theme-white.open > .spine,
+.deck-x .panel.open > .spine { color: var(--bg); }
+.deck-x .spine { color: var(--fg); }
+.deck-x button.spine:hover,
+.deck-x button.spine:focus-visible { box-shadow: inset 0 0 0 2px var(--fg); }
+.deck-x .spine-hollow {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--fg);
+}
+.deck-x .panel.open > .spine .spine-hollow { -webkit-text-stroke-color: var(--bg); }
+
+@media (max-width: 900px) {
+  .spine { padding: 12px 12px 10px; border-left: 0; border-top: 2px solid var(--bg); }
+  .spine-in { writing-mode: horizontal-tb; align-items: flex-end; }
+  .spine-title { font-size: 30px; }
+  .spine-foot { display: none; }
+  button.spine { flex-direction: row-reverse; align-items: center; }
+  .grip { align-self: center; margin: 0 0 0 12px; }
+}
+
+.spine-pour {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.spine-pour.in { animation: liquid-in .3s ease both; }
+
+.deck-x.liquid .spine > :not(.spine-pour) { position: relative; }
+
+@keyframes liquid-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spine-pour.in { animation: none; }
+}

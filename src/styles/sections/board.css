@@ -1,0 +1,27 @@
+.board {
+  position: relative;
+  padding: 0 calc(var(--rail) + 8px) 2px;
+}
+
+.board-more { margin-top: clamp(56px, 9vh, 112px); }
+
+.deck-x {
+  display: flex;
+  height: var(--dh);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .9fr) minmax(0, 1.05fr);
+  min-height: var(--dh);
+}
+
+.panel { display: flex; min-width: 0; }
+.panel.open { flex: 1 1 0; }
+
+@media (max-width: 900px) {
+  .board { padding: 0 10px 2px; }
+  .deck-x { flex-direction: column; height: auto; }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .panel { flex-direction: column; }
+}

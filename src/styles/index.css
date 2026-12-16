@@ -1,3 +1,4 @@
+@import './fonts.css';
 @import './tokens.css';
 @import './base.css';
 @import './header.css';
@@ -9,10 +10,12 @@
 @import './menu.css';
 @import './intro.css';
 @import './plate.css';
-@import './space.css';
+@import './sections/index.css';
 @import './contact.css';
 @import './footer.css';
 @import './cursor.css';
 @import './floaters.css';
 @import './motion.css';
 @import './entry.css';
+@import './pixel-wait.css';
+@import './still.css';

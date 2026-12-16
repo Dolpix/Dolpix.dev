@@ -1,0 +1,20 @@
+@media (min-width: 901px) {
+  .deck-x { flex-direction: row-reverse; }
+
+  .deck-x > .panel {
+    flex: 0 0 var(--sw, auto);
+    overflow: hidden;
+    transition: flex-grow .5s cubic-bezier(.2, .8, .2, 1);
+  }
+  .deck-x > .panel.open { flex-grow: 1; }
+
+  .deck-x > .panel > .mosaic {
+    display: grid;
+    flex: none;
+    width: var(--open-w, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-x > .panel { transition: none; }
+}

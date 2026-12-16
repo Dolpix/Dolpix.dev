@@ -1,0 +1,5 @@
+.boards { position: relative; margin-top: -18px; }
+
+@media (max-width: 900px) {
+  .boards { margin-top: -16px; }
+}

@@ -1,0 +1,5 @@
+:root { --still-image: url('/still/hero.jpg'); }
+
+.still .stage { background: var(--panel) var(--still-image) center / cover no-repeat; }
+
+.still :is(#pour, .floaters, .spine-pour) { display: none; }
