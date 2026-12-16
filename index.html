@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dolpix</title>
     <script>
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) {
         document.documentElement.classList.add('entry');
         window.entryFallback = setTimeout(() => document.documentElement.classList.remove('entry'), 8000);
       }

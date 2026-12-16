@@ -1,4 +1,5 @@
 import { pixelIn } from './pixel-in.js';
+import { transitionsOff } from './transitions.js';
 
 const SHOW_AT = .15;
 const STAGGER_MS = 80;
@@ -30,7 +31,7 @@ const watch = (el, delay) => {
 };
 
 export const initPixelScroll = groups => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (transitionsOff()) return;
   groups.forEach(selector => {
     document.querySelectorAll(selector).forEach((el, i) => watch(el, i * STAGGER_MS));
   });

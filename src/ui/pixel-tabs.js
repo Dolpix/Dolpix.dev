@@ -1,9 +1,10 @@
 import { pixelIn } from './pixel-in.js';
+import { transitionsOff } from './transitions.js';
 
 const BLOCK = 40;
 
 export const initPixelTabs = deck => {
-  if (!deck || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!deck || transitionsOff()) return;
   deck.querySelectorAll('.panel').forEach(panel => {
     const mosaic = panel.querySelector('.mosaic');
     let open = panel.classList.contains('open');
