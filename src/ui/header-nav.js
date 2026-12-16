@@ -1,5 +1,5 @@
 export const initHeaderNav = nav => {
-  const links = [...nav.querySelectorAll('a')];
+  const links = [...nav.querySelectorAll('a')].filter(a => a.hash);
   const byId = Object.fromEntries(links.map(a => [a.hash.slice(1), a]));
 
   const observer = new IntersectionObserver(entries => {

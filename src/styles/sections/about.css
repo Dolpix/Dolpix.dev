@@ -89,3 +89,43 @@
   transform: translateX(-50%);
   pointer-events: none;
 }
+
+.blog { position: relative; overflow: hidden; }
+.blog-yap {
+  position: absolute;
+  top: -4px;
+  left: -6px;
+  right: -6px;
+  bottom: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--fg);
+  opacity: .32;
+  font-size: 11px;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 125;
+  line-height: 1.25;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  text-align: left;
+  word-break: break-all;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.blog .tile-cap {
+  position: relative;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 0 14px rgba(0, 0, 0, .9), 0 0 28px rgba(0, 0, 0, .8);
+}
+
+.blog { color: var(--fg); text-decoration: none; }
+.blog .tile-title { color: var(--fg); }
+.blog-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--fg);
+  font-size: clamp(13px, 1.1vw, 18px);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}

@@ -76,7 +76,7 @@
   width: clamp(120px, 16vw, 200px);
   margin: -24px 0 -22px;
   border-left: 1px solid var(--line);
-  background: #e30d77;
+  background: var(--fill, #2f9bd6);
 }
 .work-brand img { width: 62%; height: auto; }
 
@@ -139,7 +139,6 @@
 .jam-feature:focus-visible .jam-go { color: var(--fg); }
 
 .supabase {
-  --sb: #3ecf8e;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -151,8 +150,6 @@
   text-decoration: none;
   background: radial-gradient(120% 140% at 100% 0%, rgba(62, 207, 142, .16), transparent 60%), var(--bg);
 }
-.supabase .tile-title { color: var(--sb); }
-.supabase .jam-go { color: var(--sb); }
 .supabase .tile-cap { position: relative; z-index: 1; }
 .supabase-bolt {
   position: absolute;
@@ -169,7 +166,7 @@
   align-self: flex-end;
   max-width: 100%;
   margin: 14px 14px 0 0;
-  border: 1px solid rgba(62, 207, 142, .35);
+  border: 1px solid var(--line);
   background: #121212;
 }
 .sb-bar {
@@ -177,11 +174,10 @@
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  border-bottom: 1px solid rgba(62, 207, 142, .2);
+  border-bottom: 1px solid var(--line);
   color: var(--muted);
   font: 500 11px/1 ui-monospace, 'Cascadia Code', Consolas, monospace;
 }
-.sb-bar img { width: 12px; height: 12px; }
 .sb-code pre {
   margin: 0;
   padding: 10px 14px 12px;
@@ -189,7 +185,7 @@
   font: 500 clamp(10px, .78vw, 13px)/1.5 ui-monospace, 'Cascadia Code', Consolas, monospace;
   white-space: pre;
 }
-.sb-k { color: var(--sb); }
+.sb-k { color: var(--c); }
 .sb-t { color: #a47bff; }
 .sb-s { color: #ffb86b; }
 .supabase:hover .jam-go,

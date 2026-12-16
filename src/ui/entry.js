@@ -16,7 +16,7 @@ const CASCADE = [
 
 export const entryWanted = () => document.documentElement.classList.contains('entry');
 
-export const initEntry = pour => {
+export const initEntry = (pour, after = Promise.resolve()) => {
   const root = document.documentElement;
   clearTimeout(window.entryFallback);
   if (!entryWanted()) return Promise.resolve();
@@ -47,7 +47,18 @@ export const initEntry = pour => {
     [...wakers].forEach(wake => wake());
   };
 
-  const stopListening = () => SKIP_ON.forEach(type => removeEventListener(type, skip));
+  const offHero = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) return;
+    skip();
+    root.classList.remove('entry');
+  });
+  const hero = document.querySelector('.hero');
+  if (hero) offHero.observe(hero);
+
+  const stopListening = () => {
+    SKIP_ON.forEach(type => removeEventListener(type, skip));
+    offHero.disconnect();
+  };
   SKIP_ON.forEach(type => addEventListener(type, skip, { passive: true }));
 
   const show = ([selector, delay]) => wait(delay)
@@ -61,6 +72,6 @@ export const initEntry = pour => {
       root.classList.remove('entry');
     });
 
-  pour.reveal();
+  after.then(() => pour.reveal());
   return filled;
 };

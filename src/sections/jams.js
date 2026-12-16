@@ -39,7 +39,7 @@ const sb = () => html`
   <a class="tile tone-ink supabase" style="grid-area:jx;--i:3" href="${supabase.href}" target="_blank" rel="noopener noreferrer">
     <img class="supabase-bolt" src="${supabase.logo}" alt="" />
     <span class="sb-code" aria-hidden="true">
-      <span class="sb-bar"><img src="${supabase.logo}" alt="" />supabase-csharp</span>
+      <span class="sb-bar">supabase-csharp</span>
       <pre>${SB_CODE}</pre>
     </span>
     <span class="tile-cap">

@@ -13,6 +13,8 @@ const icon = g => (g.icon
 const bar = g => html`
   <li>${icon(g)}<span class="tag">${g.name}</span><span class="tag">${Math.round(g.hours).toLocaleString('en-GB')} hours</span></li>`;
 
+const YAP = ['shaders', 'netcode', 'game loop', 'ECS', 'voxels', 'pathfinding', 'state machines', 'rollback', 'level design', 'playtesting', 'game feel', 'hitboxes', 'frame budget', 'draw calls', 'physics', 'post mortem', 'procedural generation', 'input buffering', 'LODs', 'save systems', 'multiplayer', 'tooling', 'profiling', 'game jams', 'particles', 'animation blending', 'camera shake', 'coyote time', 'AI behaviour trees', 'lighting', 'bevy', 'unity', 'rust', 'C#', 'replication', 'lag compensation', 'UI polish', 'balancing', 'prototyping', 'devlog'].join(' · ').concat(' · ').repeat(6);
+
 const post = p => `<li class="tag"><span>${p.tag}</span>${p.title}</li>`;
 
 export const renderAbout = () => fill('#about', html`
@@ -32,13 +34,15 @@ export const renderAbout = () => fill('#about', html`
       </span>
       <ol class="steam-list">${steam.games.map(bar)}</ol>
     </div>
-    <div id="writing" class="tile tone-ink" style="grid-area:write;--i:2">
+    <a id="writing" class="tile tone-ink blog tile-link" style="grid-area:write;--i:2" href="/blog/">
+      <p class="blog-yap" aria-hidden="true">${YAP}</p>
       <span class="tile-cap">
-        <span class="tile-label tag">Devlogs + breakdowns</span>
+        <span class="blog-label">Devlogs + breakdowns</span>
         <b class="tile-title">Blog</b>
-        ${posts.length ? `<ol class="post-list">${posts.map(post)}</ol>` : ""}
+        ${posts.length ? `<ol class="post-list">${posts.map(post).join("")}</ol>` : ""}
       </span>
-    </div>
+      <span class="tile-go">${ARROW}</span>
+    </a>
     <div class="tile tone-solid reach" style="grid-area:contact;--i:3">
       <span class="say">Say hi</span>
       <span class="reach-links tag">

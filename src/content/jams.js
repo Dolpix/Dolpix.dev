@@ -22,8 +22,16 @@ export const featuredJams = [
     href: 'https://deadshotninja.itch.io/tides-of-time',
     image: 'https://img.itch.zone/aW1nLzEzNDE3NDQzLmpwZWc=/original/k2xXDl.jpeg',
   },
+  {
+    area: 'j2',
+    name: 'Get the HELL Out of My Office',
+    event: 'RPG Mania V',
+    role: 'Programmer',
+    work: 'Action RPG',
+    href: 'https://deadshotninja.itch.io/get-the-hell-out-of-the-office',
+    image: 'https://img.itch.zone/aW1nLzEzMTAwMjc3LmpwZw==/original/irwkaC.jpg',
+    crop: { size: 'cover', pos: 'center top' },
+  },
 ];
 
-export const jams = [
-  { label: 'Jam' },
-];
+export const jams = [];

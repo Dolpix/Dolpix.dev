@@ -1,0 +1,64 @@
+.post {
+  --measure: 70ch;
+  --back-w: calc(var(--bar-h) + 1px);
+  padding-left: var(--back-w);
+}
+
+.back {
+  position: fixed;
+  top: var(--bar-h);
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  width: var(--back-w);
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--bg);
+  transition: background .15s, color .15s;
+}
+.back:hover { background: var(--bg); color: var(--fg); box-shadow: inset -2px 0 var(--accent); }
+
+.chevrons {
+  width: 60%;
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1);
+}
+.back:hover .chevrons { transform: translateX(-4px); }
+
+.post-head {
+  max-width: 1100px;
+  margin: clamp(28px, 6vh, 72px) 0 clamp(28px, 5vh, 56px);
+}
+
+.post-title {
+  margin: 14px 0 0;
+  color: var(--fg);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 80;
+  font-size: clamp(40px, 6.4vw, 110px);
+  line-height: .92;
+  letter-spacing: -.015em;
+}
+
+.post-sum {
+  max-width: 48ch;
+  margin: clamp(16px, 2.4vh, 28px) 0 0;
+  color: var(--muted);
+  font-size: clamp(17px, 1.5vw, 22px);
+}
+
+.post-cover {
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+}
+.post-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 700px) {
+  .post-cover { aspect-ratio: 16 / 9; }
+}

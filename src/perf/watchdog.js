@@ -6,7 +6,7 @@ export const watchFrames = (s, onSlow) => {
     requestAnimationFrame(frame);
     const dt = last ? (t - last) / 1000 : 0;
     last = t;
-    if (!dt || dt > s.hitch || document.hidden) return;
+    if (!dt || dt > s.hitch || document.hidden || !document.hasFocus()) return;
     warm += dt;
     average += (dt - average) * .1;
     if (warm < s.warmup) return;

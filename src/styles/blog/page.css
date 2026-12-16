@@ -1,0 +1,35 @@
+.blog-page {
+  --gut: clamp(16px, 4vw, 64px);
+}
+
+.tone-blue { --tone: var(--accent); }
+
+#blog {
+  padding: var(--bar-h) var(--gut) clamp(64px, 10vh, 140px);
+  min-height: 100svh;
+}
+
+.blog-page .arrow {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+.post-tag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--tone);
+}
+.post-tag span { color: var(--muted); }
+
+.slot,
+.lead-media,
+.post-cover {
+  display: block;
+  background: var(--panel);
+}

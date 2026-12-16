@@ -3,5 +3,4 @@ export const PERF = {
   minFps: 24,
   patience: 5,
   hitch: 1,
-  memoryHours: 24,
 };

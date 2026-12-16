@@ -23,15 +23,18 @@ import { initPixelScroll } from './ui/pixel-scroll.js';
 import { initPixelTabs } from './ui/pixel-tabs.js';
 import { initStill } from './ui/still.js';
 import { warmUp, later } from './ui/warm-up.js';
+import { endBoot } from './ui/boot.js';
+import { prefetchAssets } from './ui/prefetch.js';
 
 const $ = selector => document.querySelector(selector);
 
 startAtTop();
+const booted = endBoot();
 const still = initStill($('#pour'));
 renderSections();
 lockStageHeight($('.stage'));
 const pour = still.active ? null : initPourBanner($('#pour'), { held: entryWanted(), onFail: still.show });
-const entered = initEntry(pour);
+const entered = initEntry(pour, booted);
 const hud = initHud($('.stage'), pour);
 initPaletteKeys(pour, hud.showPalette);
 initFloaters($('.stage'), pour, entered);
@@ -46,6 +49,7 @@ initGreeting($('#greeting'));
 initAccordion($('#project-deck'));
 initTileVideos($('#project-deck'));
 const warm = warmUp($('#project-deck'));
+prefetchAssets($('.boards'), entered);
 const spinePour = still.active ? null : later(warm, () => initSpinePour($('#project-deck')));
 initUnknownPanel($('#project-deck'), still.active ? null : warm);
 initPixelScroll(['#project-deck > .panel', '.board-more .cols > .panel']);
