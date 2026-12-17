@@ -17,6 +17,9 @@ export const postView = (posts, slug) => {
         ${p.summary ? `<p class="post-sum">${escape(p.summary)}</p>` : ''}
       </header>
       ${p.cover ? `<div class="post-cover"><img src="${p.cover}" alt="" /></div>` : ''}
-      <div class="prose">${markdown(p.body)}</div>
+      <div class="post-body">
+        <nav class="toc" aria-label="On this page"></nav>
+        <div class="prose">${markdown(p.body)}</div>
+      </div>
     </article>`;
 };

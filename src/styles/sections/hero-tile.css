@@ -14,7 +14,9 @@
   align-self: flex-start;
   max-width: 100%;
   padding: 18px 22px 16px 18px;
-  background: var(--bg);
+  background: rgba(10, 10, 12, .55);
+  backdrop-filter: blur(14px) saturate(1.4) brightness(1.15);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
 }
 
 .hero-cap h3 {
