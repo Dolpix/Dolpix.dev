@@ -4,7 +4,7 @@ date: 2026-12-17
 tag: Projects
 summary: Come take a deep dive into how I designed and built this website, paint and all.
 cover:
-draft: true
+draft: false
 ---
 Recently, I opened up my old website and was immediately washed over with a sense of nostalgia, and a very slight amount of embarrassment. Don't get me wrong, I was super proud of that first website. But my skills have improved a lot over the last 3 years, and I knew I could top it. You can still check out [my old website here](https://dolpix-profie.vercel.app).
 
