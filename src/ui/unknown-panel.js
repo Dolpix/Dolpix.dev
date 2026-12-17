@@ -17,7 +17,7 @@ const pixel = (name, block) => {
   document.documentElement.style.setProperty(name, filter.url);
 };
 
-export const initUnknownPanel = (deck, ready) => {
+export const initUnknownPanel = (deck, live) => {
   const mosaic = deck?.querySelector('.classified > .mosaic');
   if (!mosaic) return;
   pixel('--px-coarse', 8);
@@ -44,6 +44,7 @@ export const initUnknownPanel = (deck, ready) => {
     mosh.hit();
   });
   new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['class'] });
-  ready?.then(() => { pour = initPourBanner(canvas, { ...LOOK, simHeight: 256, warp: 2, keepFrame: true, palette: liquidShades(PEARL) }); });
+  if (live) pour = initPourBanner(canvas, { ...LOOK, simHeight: 256, warp: 2, keepFrame: true, palette: liquidShades(PEARL) });
   initGlitch(panel);
+  return pour?.warm;
 };

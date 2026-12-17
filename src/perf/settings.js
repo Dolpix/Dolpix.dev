@@ -1,6 +1,6 @@
 export const PERF = {
-  warmup: 1.5,
+  warmup: 2,
   minFps: 24,
   patience: 5,
-  hitch: 1,
+  hitch: .25,
 };

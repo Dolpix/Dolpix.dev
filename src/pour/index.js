@@ -150,6 +150,7 @@ export function createPour(canvas, options = {}) {
   const stop = () => {
     if (stopped) return;
     stopped = true;
+    warmed?.(false);
     stopLoop();
     gl.getExtension('WEBGL_lose_context')?.loseContext();
   };
@@ -172,17 +173,34 @@ export function createPour(canvas, options = {}) {
     return live;
   };
 
+  let warmed;
+  const warm = new Promise(resolve => { warmed = resolve; });
+
+  const firstDraw = (dt, reduced) => {
+    draw(dt, reduced);
+    canvas.style.visibility = '';
+    warmed(true);
+  };
+
   stopLoop = startLoop(canvas, s.fps, (dt, reduced) => {
     const first = !live;
     if (first && !wake()) return;
-    draw(dt, reduced);
-    if (first) canvas.style.visibility = '';
+    if (first) firstDraw(dt, reduced);
+    else draw(dt, reduced);
   });
+
+  const prime = () => {
+    if (stopped) return warmed(false);
+    if (live) return;
+    if (!wake()) return requestAnimationFrame(prime);
+    firstDraw(0, true);
+  };
+  requestAnimationFrame(prime);
 
   const attach = source => {
     floaters = source;
     dirty = true;
   };
 
-  return { setPalette, attach, stop, ready: () => live, time: () => time, reveal: spread.start, retract: spread.retract, revealAt: spread.at, skip: spread.finish };
+  return { setPalette, attach, stop, ready: () => live, warm, time: () => time, reveal: spread.start, retract: spread.retract, revealAt: spread.at, skip: spread.finish };
 }

@@ -5,29 +5,17 @@ const SHOW_AT = .15;
 const STAGGER_MS = 80;
 
 const watch = (el, delay) => {
-  let run = 0, shown = false, timer = 0;
   el.classList.add('px-wait');
 
-  const show = () => {
-    shown = true;
-    const id = ++run;
-    timer = setTimeout(() => {
+  const seen = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < SHOW_AT) return;
+    seen.disconnect();
+    setTimeout(() => {
       el.classList.remove('px-wait');
-      pixelIn(el, () => id !== run);
+      pixelIn(el, () => false);
     }, delay);
-  };
-
-  const hide = () => {
-    shown = false;
-    run++;
-    clearTimeout(timer);
-    el.classList.add('px-wait');
-  };
-
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) { if (shown) hide(); return; }
-    if (!shown && entry.intersectionRatio >= SHOW_AT) show();
-  }, { threshold: [0, SHOW_AT] }).observe(el);
+  }, { threshold: SHOW_AT });
+  seen.observe(el);
 };
 
 export const initPixelScroll = groups => {

@@ -1,7 +1,13 @@
 const HOLD = 160;
 const CLOSE = 320;
+const MAX_WAIT = 4500;
 
-export const endBoot = () => new Promise(resolve => {
+const capped = warm => Promise.race([
+  Promise.allSettled(warm),
+  new Promise(resolve => setTimeout(resolve, MAX_WAIT)),
+]);
+
+export const endBoot = (warm = []) => new Promise(resolve => {
   const boot = document.getElementById('boot');
   if (!boot) {
     resolve();
@@ -15,8 +21,9 @@ export const endBoot = () => new Promise(resolve => {
     done();
     return;
   }
-  setTimeout(() => {
+  const held = new Promise(wake => setTimeout(wake, HOLD));
+  Promise.all([held, capped(warm)]).then(() => {
     boot.classList.add('out');
     setTimeout(done, CLOSE);
-  }, HOLD);
+  });
 });

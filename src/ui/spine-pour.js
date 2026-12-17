@@ -59,5 +59,5 @@ export const initSpinePour = deck => {
     deck.classList.remove('liquid');
   };
 
-  return { stop };
+  return { stop, warm: pour.warm };
 };

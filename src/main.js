@@ -11,7 +11,7 @@ import { lockStageHeight } from './ui/stage-lock.js';
 import { initMotionButton } from './ui/motion-button.js';
 import { initVersion } from './ui/version.js';
 import { initGreeting } from './ui/greeting.js';
-import { initFloaters } from './ui/floaters.js';
+import { loadFloaters, initFloaters } from './ui/floaters.js';
 import { startAtTop } from './ui/scroll-top.js';
 import { entryWanted, initEntry } from './ui/entry.js';
 import { renderSections } from './sections/index.js';
@@ -22,22 +22,32 @@ import { initSpinePour } from './ui/spine-pour.js';
 import { initPixelScroll } from './ui/pixel-scroll.js';
 import { initPixelTabs } from './ui/pixel-tabs.js';
 import { initStill } from './ui/still.js';
-import { warmUp, later } from './ui/warm-up.js';
+import { entryOver } from './ui/warm-up.js';
 import { endBoot } from './ui/boot.js';
 import { prefetchAssets } from './ui/prefetch.js';
 
 const $ = selector => document.querySelector(selector);
 
 startAtTop();
-const booted = endBoot();
 const still = initStill($('#pour'));
 renderSections();
 lockStageHeight($('.stage'));
 const pour = still.active ? null : initPourBanner($('#pour'), { held: entryWanted(), onFail: still.show });
+const spinePour = still.active ? null : initSpinePour($('#project-deck'));
+const unknownWarm = initUnknownPanel($('#project-deck'), !still.active);
+const floaters = loadFloaters(pour);
+const booted = endBoot([
+  document.fonts.ready,
+  pour?.warm,
+  spinePour?.warm,
+  unknownWarm,
+  prefetchAssets($('.boards')),
+  floaters,
+]);
 const entered = initEntry(pour, booted);
 const hud = initHud($('.stage'), pour);
 initPaletteKeys(pour, hud.showPalette);
-initFloaters($('.stage'), pour, entered);
+initFloaters($('.stage'), floaters, pour, entered);
 initHeroMenu($('.menu-nav'), $('.hero'));
 initHeaderNav($('.nav'));
 initClock($('#clock'));
@@ -48,10 +58,6 @@ initVersion($('#version'));
 initGreeting($('#greeting'));
 initAccordion($('#project-deck'));
 initTileVideos($('#project-deck'));
-const warm = warmUp($('#project-deck'));
-prefetchAssets($('.boards'), entered);
-const spinePour = still.active ? null : later(warm, () => initSpinePour($('#project-deck')));
-initUnknownPanel($('#project-deck'), still.active ? null : warm);
 initPixelScroll(['#project-deck > .panel', '.board-more .cols > .panel']);
 initPixelTabs($('#project-deck'));
-still.watch(entered, [pour, spinePour]);
+still.watch(entered.then(entryOver), [pour, spinePour]);

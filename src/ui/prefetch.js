@@ -1,10 +1,6 @@
 const kept = [];
 const URL_IN = /url\(["']?([^"')]+)["']?\)/;
 
-const idle = () => new Promise(resolve => (window.requestIdleCallback
-  ? requestIdleCallback(resolve, { timeout: 1000 })
-  : setTimeout(resolve, 50)));
-
 const sources = root => {
   const found = new Set();
   root.querySelectorAll('[style*="background-image"]').forEach(el => {
@@ -25,11 +21,7 @@ const warm = async src => {
   return img;
 };
 
-export const prefetchAssets = async (root, ready) => {
+export const prefetchAssets = async root => {
   if (!root) return;
-  await ready;
-  for (const src of sources(root)) {
-    await idle();
-    kept.push(await warm(src));
-  }
+  kept.push(...await Promise.all(sources(root).map(warm)));
 };
