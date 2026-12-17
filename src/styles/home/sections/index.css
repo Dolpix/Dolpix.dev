@@ -1,5 +1,5 @@
 @import './boards.css';
-@import './tag.css';
+@import '../../shared/tag.css';
 @import './themes.css';
 @import './board.css';
 @import './spine.css';

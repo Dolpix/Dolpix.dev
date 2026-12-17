@@ -1,6 +1,6 @@
-import { readPost } from '../blog/frontmatter.js';
+import { readPost } from './frontmatter.js';
 
-const files = import.meta.glob('./blog/*.md', { query: '?raw', import: 'default', eager: true });
+const files = import.meta.glob('../../content/posts/*.md', { query: '?raw', import: 'default', eager: true });
 
 const slugOf = path => path.split('/').pop().replace(/\.md$/, '');
 

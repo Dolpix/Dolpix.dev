@@ -1,4 +1,4 @@
-import { cv } from '../content/cv.js';
+import { cv } from '../../content/cv.js';
 import { block } from './block.js';
 import { masthead } from './masthead.js';
 import { experience } from './experience.js';

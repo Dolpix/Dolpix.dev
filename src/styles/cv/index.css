@@ -1,10 +1,10 @@
-@import '../fonts.css';
-@import '../tokens.css';
-@import '../base.css';
-@import '../header.css';
-@import '../footer.css';
-@import '../cursor.css';
-@import '../sections/tag.css';
+@import '../shared/fonts.css';
+@import '../shared/tokens.css';
+@import '../shared/base.css';
+@import '../shared/header.css';
+@import '../shared/footer.css';
+@import '../shared/cursor.css';
+@import '../shared/tag.css';
 @import './page.css';
 @import './sheet.css';
 @import './masthead.css';

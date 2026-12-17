@@ -1,10 +1,10 @@
-import { steam } from '../content/steam.js';
-import { posts } from '../content/posts.js';
-import { about } from '../content/about.js';
+import { steam } from '../../../content/steam.js';
+import { posts } from '../../blog/posts.js';
+import { about } from '../../../content/about.js';
 import { html, fill } from './dom.js';
 import { spine } from './spine.js';
 import { ticker } from './tile.js';
-import { ARROW } from './arrow.js';
+import { ARROW } from '../../shared/arrow.js';
 
 const icon = g => (g.icon
   ? `<img class="steam-icon" src="/steam/${g.icon}" alt="" width="20" height="20" />`

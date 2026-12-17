@@ -1,4 +1,4 @@
-import { posts } from '../content/posts.js';
+import { posts } from './posts.js';
 import { masthead } from './masthead.js';
 import { postList } from './list.js';
 import { postView } from './post.js';

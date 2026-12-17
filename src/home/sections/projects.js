@@ -1,5 +1,5 @@
-import { ARROW } from './arrow.js';
-import { projects } from '../content/projects.js';
+import { ARROW } from '../../shared/arrow.js';
+import { projects } from '../../../content/projects.js';
 import { html, fill } from './dom.js';
 import { spine } from './spine.js';
 import { tile, ticker, tape } from './tile.js';

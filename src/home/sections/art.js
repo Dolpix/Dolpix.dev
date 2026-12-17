@@ -1,4 +1,4 @@
-import { art } from '../content/art.js';
+import { art } from '../../../content/art.js';
 import { html, fill } from './dom.js';
 import { spine } from './spine.js';
 import { tile } from './tile.js';

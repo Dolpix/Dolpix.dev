@@ -1,9 +1,9 @@
-import { jams, featuredJams } from '../content/jams.js';
-import { experience, supabase } from '../content/experience.js';
+import { jams, featuredJams } from '../../../content/jams.js';
+import { experience, supabase } from '../../../content/experience.js';
 import { html, fill } from './dom.js';
 import { spine } from './spine.js';
 import { tile, ticker, tape } from './tile.js';
-import { ARROW } from './arrow.js';
+import { ARROW } from '../../shared/arrow.js';
 import { BULLET } from './bullet.js';
 
 const TONES = ['tint', 'pour', 'ink'];

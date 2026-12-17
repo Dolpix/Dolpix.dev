@@ -1,4 +1,4 @@
-import { ARROW } from './arrow.js';
+import { ARROW } from '../../shared/arrow.js';
 
 export const tape = (text = 'Redacted', note = 'Data<br />pending') =>
   `<span class="tape"><b>${text}</b><i>${note}</i></span>`;

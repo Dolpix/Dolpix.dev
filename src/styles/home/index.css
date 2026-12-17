@@ -1,7 +1,7 @@
-@import './fonts.css';
-@import './tokens.css';
-@import './base.css';
-@import './header.css';
+@import '../shared/fonts.css';
+@import '../shared/tokens.css';
+@import '../shared/base.css';
+@import '../shared/header.css';
 @import './rails.css';
 @import './hero.css';
 @import './hud.css';
@@ -12,8 +12,8 @@
 @import './plate.css';
 @import './sections/index.css';
 @import './contact.css';
-@import './footer.css';
-@import './cursor.css';
+@import '../shared/footer.css';
+@import '../shared/cursor.css';
 @import './floaters.css';
 @import './opal-o.css';
 @import './motion.css';

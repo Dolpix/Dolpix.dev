@@ -1,4 +1,4 @@
-import { ARROW } from '../sections/arrow.js';
+import { ARROW } from '../shared/arrow.js';
 import { shortDate, yearOf } from './date.js';
 import { escape } from './inline.js';
 

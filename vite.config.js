@@ -4,17 +4,25 @@ import { version } from './package.json';
 import { buildNumber } from './build/build-number.js';
 
 const [major, minor] = version.split('.');
+const here = path => resolve(import.meta.dirname, path);
 
 export default defineConfig({
+  root: 'pages',
+  publicDir: '../assets',
+  resolve: {
+    alias: { '/src': here('src') },
+  },
   define: {
     __APP_VERSION__: JSON.stringify(`v${major}.${minor}.${buildNumber()}`),
   },
   build: {
+    outDir: '../dist',
+    emptyOutDir: true,
     rolldownOptions: {
       input: {
-        main: resolve(import.meta.dirname, 'index.html'),
-        blog: resolve(import.meta.dirname, 'blog/index.html'),
-        cv: resolve(import.meta.dirname, 'cv/index.html'),
+        main: here('pages/index.html'),
+        blog: here('pages/blog/index.html'),
+        cv: here('pages/cv/index.html'),
       },
     },
   },

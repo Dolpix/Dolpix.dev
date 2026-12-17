@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Blog · Dolpix</title>
+    <title>CV · Kieran Velez</title>
     <style>
       html { background: #0a0a0c; }
       #boot { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #ecebe6; clip-path: circle(75% at 50% 50%); animation: boot-gone 0s 5s forwards; }
@@ -11,13 +11,13 @@
       #boot.out { clip-path: circle(0 at 50% 50%); transition: clip-path .32s cubic-bezier(.7, 0, .84, 0); }
       @keyframes boot-gone { to { visibility: hidden; } }
     </style>
-    <meta name="description" content="Devlogs and breakdowns from Kieran (Dolpix), game programmer." />
+    <meta name="description" content="CV of Kieran Velez: game programmer and game designer." />
     <link rel="icon" type="image/svg+xml" href="/dolpix-icon.svg?v=4" />
     <link rel="icon" type="image/png" href="/dolpix-icon.png?v=4" />
     <link rel="apple-touch-icon" href="/dolpix-icon.png?v=4" />
     <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body class="blog-page">
+  <body class="cv-page">
     <div id="boot" aria-hidden="true"><img src="/dolpix-mark.svg" alt="" /></div>
     <header class="bar">
       <a class="brand-mark" href="/" aria-label="Dolpix, home"><img src="/dolpix-mark.svg" alt="" /></a>
@@ -33,7 +33,7 @@
       </div>
     </header>
 
-    <main id="blog"></main>
+    <main id="cv"></main>
 
     <footer class="foot mono">
       <span>End of transmission</span>
@@ -44,6 +44,6 @@
     </footer>
 
     <svg class="cursor" aria-hidden="true"><path /></svg>
-    <script type="module" src="/src/blog.js"></script>
+    <script type="module" src="/src/pages/cv.js"></script>
   </body>
 </html>
