@@ -25,6 +25,8 @@ import { initStill } from '../home/ui/still.js';
 import { entryOver } from '../home/ui/warm-up.js';
 import { endBoot } from '../shared/boot.js';
 import { prefetchAssets } from '../home/ui/prefetch.js';
+import { onPhone } from '../home/perf/phone.js';
+import { initFps } from '../shared/fps.js';
 
 const $ = selector => document.querySelector(selector);
 
@@ -36,7 +38,8 @@ const pour = still.active ? null : initPourBanner($('#pour'), { held: entryWante
 const spinePour = still.active ? null : initSpinePour($('#project-deck'));
 const unknownWarm = initUnknownPanel($('#project-deck'), !still.active);
 const floaters = loadFloaters(pour);
-const booted = endBoot([
+const phone = onPhone();
+const booted = endBoot(phone ? [document.fonts.ready, pour?.warm] : [
   document.fonts.ready,
   pour?.warm,
   spinePour?.warm,
@@ -45,6 +48,7 @@ const booted = endBoot([
   floaters,
 ]);
 const entered = initEntry(pour, booted);
+if (phone) entered.then(entryOver).then(() => prefetchAssets($('.boards')));
 const hud = initHud($('.stage'), pour);
 initPaletteKeys(pour, hud.showPalette);
 initFloaters($('.stage'), floaters, pour, entered);
@@ -55,6 +59,7 @@ initCursor($('.cursor'));
 initCursorRing($('.cursor'));
 initMotionButton($('.motion'));
 initVersion($('#version'));
+initFps();
 initGreeting($('#greeting'));
 initAccordion($('#project-deck'));
 initTileVideos($('#project-deck'));

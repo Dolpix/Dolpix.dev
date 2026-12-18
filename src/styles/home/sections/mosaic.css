@@ -94,6 +94,7 @@
 
 @media (max-width: 900px) {
   .panel.quad > .mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: none;
     grid-template-areas:
       'hero hero'

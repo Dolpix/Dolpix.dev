@@ -53,7 +53,7 @@ export const DEFAULTS = {
 };
 
 export const PHONE = {
-  maxDpr: 1.5,
+  maxDpr: 1.25,
   minScale: .5,
   settleTime: 1.2,
 };

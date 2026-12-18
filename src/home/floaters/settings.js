@@ -8,7 +8,7 @@ export const DEFAULTS = {
   overhang: .22,
   fov: 36,
   maxDpr: 2,
-  phoneDpr: 1.5,
+  phoneDpr: 1.25,
   phone: { size: .06 },
   fingerReach: 1.4,
   throwFrom: 1.35,
