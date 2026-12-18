@@ -17,6 +17,7 @@ export const LOOK = {
   simHeight: 900,
   warp: 1,
   tilt: 0,
+  phone: { simHeight: 64, warp: 2 },
 };
 
 const colorOf = spine => {
@@ -59,5 +60,5 @@ export const initSpinePour = deck => {
     deck.classList.remove('liquid');
   };
 
-  return { stop, warm: pour.warm };
+  return { stop, warm: pour.warm, adapting: pour.adapting };
 };

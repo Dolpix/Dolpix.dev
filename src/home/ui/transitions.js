@@ -1,3 +1,3 @@
-const OFF = '(prefers-reduced-motion: reduce), (pointer: coarse)';
+const OFF = '(prefers-reduced-motion: reduce)';
 
 export const transitionsOff = () => matchMedia(OFF).matches;

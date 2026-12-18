@@ -49,4 +49,11 @@ export const DEFAULTS = {
   slowFrame: 1 / 42,
   fastFrame: 1 / 56,
   resizeSlack: .2,
+  settleTime: 2.5,
+};
+
+export const PHONE = {
+  maxDpr: 1.5,
+  minScale: .5,
+  settleTime: 1.2,
 };

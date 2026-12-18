@@ -1,4 +1,4 @@
-export const createInput = (stage, bodies) => {
+export const createInput = (stage, bodies, s) => {
   const root = document.documentElement;
   let held = null, grip = null;
 
@@ -10,6 +10,12 @@ export const createInput = (stage, bodies) => {
     ];
   };
 
+  const hitAt = (e, touch) => {
+    if (e.target.closest('a, button')) return null;
+    const [x, y] = read(e);
+    return bodies.at(x, y, touch ? s.fingerReach : 1);
+  };
+
   const release = () => {
     if (!held) return;
     held.hold = null;
@@ -17,12 +23,17 @@ export const createInput = (stage, bodies) => {
     root.classList.remove('floater-grab');
   };
 
+  stage.addEventListener('touchstart', e => {
+    if (e.touches.length === 1 && hitAt(e.touches[0], true)) e.preventDefault();
+  }, { passive: false });
+
   stage.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || e.pointerType === 'touch' || e.target.closest('a, button')) return;
-    const [x, y] = read(e);
-    const hit = bodies.at(x, y);
+    const touch = e.pointerType === 'touch';
+    if ((!touch && e.button !== 0) || held) return;
+    const hit = hitAt(e, touch);
     if (!hit) return;
     e.preventDefault();
+    const [x, y] = read(e);
     held = hit;
     grip = [hit.x - x, hit.y - y];
     held.hold = { x: hit.x, y: hit.y };
@@ -31,14 +42,13 @@ export const createInput = (stage, bodies) => {
   });
 
   stage.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
     const [x, y] = read(e);
     if (held) {
       held.hold.x = x + grip[0];
       held.hold.y = y + grip[1];
       return;
     }
-    root.classList.toggle('floater-hover', !!bodies.at(x, y));
+    if (e.pointerType !== 'touch') root.classList.toggle('floater-hover', !!bodies.at(x, y));
   }, { passive: true });
 
   stage.addEventListener('pointerup', release);

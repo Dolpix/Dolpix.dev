@@ -1,6 +1,7 @@
 import { createPixelFilter } from './pixelate.js';
+import { onPhone } from '../perf/phone.js';
 
-const STEPS = 7;
+const STEPS = onPhone() ? 4 : 7;
 const STEP_MS = 60;
 const MAX_BLOCK = 48;
 const MIN_BLOCK = 6;

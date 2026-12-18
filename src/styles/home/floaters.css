@@ -1,3 +1,5 @@
+.hero { overflow-x: clip; }
+
 .floaters {
   position: absolute;
   z-index: 45;

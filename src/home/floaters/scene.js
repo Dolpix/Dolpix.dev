@@ -1,3 +1,4 @@
+import { onPhone } from '../perf/phone.js';
 import { WebGLRenderer, Scene, PerspectiveCamera, DirectionalLight, AmbientLight } from 'three';
 
 export const createScene = (canvas, stage, s) => {
@@ -22,7 +23,7 @@ export const createScene = (canvas, stage, s) => {
       width: `${fullWidth}px`,
       height: `${fullHeight}px`,
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, s.maxDpr));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, onPhone() ? s.phoneDpr : s.maxDpr));
     renderer.setSize(fullWidth, fullHeight, false);
     camera.aspect = fullWidth / fullHeight;
     camera.fov = Math.atan(fullHeight / height / 2 / distance) * 360 / Math.PI;

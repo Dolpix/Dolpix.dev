@@ -1,4 +1,5 @@
 import { DEFAULTS } from './settings.js';
+import { onPhone } from '../perf/phone.js';
 import { SHAPES } from './shapes.js';
 import { createScene } from './scene.js';
 import { createMesh, poseMesh } from './mesh.js';
@@ -12,7 +13,7 @@ import { createOpal } from './opal.js';
 const TORUS = SHAPES.findIndex(shape => shape.name === 'torus');
 
 export const createFloaters = (stage, pour, options = {}) => {
-  const s = { ...DEFAULTS, ...options };
+  const s = { ...DEFAULTS, ...options, ...(onPhone() ? DEFAULTS.phone : {}) };
   const canvas = document.createElement('canvas');
   canvas.className = 'floaters';
   canvas.setAttribute('aria-hidden', 'true');
@@ -34,7 +35,7 @@ export const createFloaters = (stage, pour, options = {}) => {
   const opal = glyph && createOpal(glyph, s);
   const dock = glyph && createDock(stage, glyph, s, opal.show);
 
-  createInput(stage, bodies);
+  createInput(stage, bodies, s);
   scatter(SHAPES.length, stage.offsetWidth / stage.offsetHeight, s).forEach(([x, y], i) => {
     setTimeout(() => spawn(x, y), (s.introDelay + i * s.stagger) * 1000);
   });

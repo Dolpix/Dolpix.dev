@@ -1,8 +1,7 @@
-const DESKTOP = '(hover: hover) and (pointer: fine)';
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
 export const loadFloaters = pour => {
-  if (!pour || !matchMedia(DESKTOP).matches || matchMedia(REDUCED).matches) return null;
+  if (!pour || matchMedia(REDUCED).matches) return null;
   return import('../floaters/index.js');
 };
 

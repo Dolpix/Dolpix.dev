@@ -1,5 +1,6 @@
 import { VERT, SHADE, fieldSource, warpedFieldSource, warpSource } from './shaders.js';
-import { DEFAULTS } from './settings.js';
+import { DEFAULTS, PHONE } from './settings.js';
+import { onPhone } from '../perf/phone.js';
 import { paletteData } from './palettes.js';
 import { bindFullscreenTriangle, locator } from './program.js';
 import { createPrograms } from './programs.js';
@@ -25,7 +26,7 @@ export { PALETTES } from './palettes.js';
 const BACKDROP = [.039, .039, .047];
 
 export function createPour(canvas, options = {}) {
-  const s = { ...DEFAULTS, ...options };
+  const s = { ...DEFAULTS, ...options, ...(onPhone() ? { ...PHONE, ...options.phone } : {}) };
   const gl = openContext(canvas, s.keepFrame);
   if (!gl) return null;
 
@@ -75,7 +76,7 @@ export function createPour(canvas, options = {}) {
   };
 
   let width = 0, height = 0;
-  const slack = matchMedia('(pointer: coarse)').matches ? s.resizeSlack : 0;
+  const slack = onPhone() ? s.resizeSlack : 0;
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, s.maxDpr) * quality.scale();
@@ -202,5 +203,5 @@ export function createPour(canvas, options = {}) {
     dirty = true;
   };
 
-  return { setPalette, attach, stop, ready: () => live, warm, time: () => time, reveal: spread.start, retract: spread.retract, revealAt: spread.at, skip: spread.finish };
+  return { setPalette, attach, stop, ready: () => live, adapting: quality.adapting, warm, time: () => time, reveal: spread.start, retract: spread.retract, revealAt: spread.at, skip: spread.finish };
 }

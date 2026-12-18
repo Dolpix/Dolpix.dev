@@ -9,7 +9,7 @@ export const initStill = canvas => {
   const watch = (ready, sims) => perf.watch(ready, () => {
     goStill();
     sims.forEach(sim => sim?.stop());
-  });
+  }, () => sims.some(sim => sim?.adapting?.()));
 
   return { active: perf.still, watch, show: goStill };
 };

@@ -1,4 +1,4 @@
-export const watchFrames = (s, onSlow) => {
+export const watchFrames = (s, onSlow, busy = () => false) => {
   let last = 0, average = 1 / 60, slowFor = 0, warm = 0, done = false;
 
   const frame = t => {
@@ -10,7 +10,7 @@ export const watchFrames = (s, onSlow) => {
     warm += dt;
     average += (dt - average) * .1;
     if (warm < s.warmup) return;
-    slowFor = average > 1 / s.minFps ? slowFor + dt : 0;
+    slowFor = average > 1 / s.minFps && !busy() ? slowFor + dt : 0;
     if (slowFor < s.patience) return;
     done = true;
     onSlow(1 / average);

@@ -39,7 +39,7 @@ export const createBodies = s => {
     return body;
   };
 
-  const at = (x, y) => list.findLast(body => body.wet && Math.hypot(body.x - x, body.y - y) < body.radius) ?? null;
+  const at = (x, y, reach = 1) => list.findLast(body => body.wet && Math.hypot(body.x - x, body.y - y) < body.radius * reach) ?? null;
 
   return { step, add, at, list, count: () => list.length };
 };
