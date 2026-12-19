@@ -21,6 +21,11 @@ const warm = async src => {
   return img;
 };
 
+export const fetchAssets = root => {
+  if (!root) return;
+  kept.push(...sources(root).map(src => Object.assign(new Image(), { src, fetchPriority: 'low' })));
+};
+
 export const prefetchAssets = async root => {
   if (!root) return;
   kept.push(...await Promise.all(sources(root).map(warm)));

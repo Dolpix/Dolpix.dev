@@ -46,7 +46,7 @@ export const createQuality = s => {
     } else {
       since = 0;
       calm = average < s.fastFrame ? calm + dt : 0;
-      if (calm > 6 && scale < 1) return change(Math.min(1, scale * 1.15));
+      if (calm > s.regrowAfter && scale < 1) return change(Math.min(1, scale * 1.15));
     }
     return false;
   };

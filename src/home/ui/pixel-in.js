@@ -1,7 +1,7 @@
 import { createPixelFilter } from './pixelate.js';
 import { onPhone } from '../perf/phone.js';
 
-const STEPS = onPhone() ? 4 : 7;
+const STEPS = 7;
 const STEP_MS = 60;
 const MAX_BLOCK = 48;
 const MIN_BLOCK = 6;
@@ -18,6 +18,11 @@ const blocks = (el, start) => {
 };
 
 export const pixelIn = (el, skipped, start) => new Promise(resolve => {
+  if (onPhone()) {
+    el.classList.add('entry-in');
+    resolve();
+    return;
+  }
   const sizes = blocks(el, start);
   const filter = createPixelFilter();
   let i = 0;

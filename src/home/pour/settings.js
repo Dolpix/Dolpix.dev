@@ -50,10 +50,12 @@ export const DEFAULTS = {
   fastFrame: 1 / 56,
   resizeSlack: .2,
   settleTime: 2.5,
+  regrowAfter: 6,
 };
 
 export const PHONE = {
   maxDpr: 1.25,
   minScale: .5,
   settleTime: 1.2,
+  regrowAfter: Infinity,
 };

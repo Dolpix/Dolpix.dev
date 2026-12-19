@@ -48,3 +48,13 @@
   75% { filter: blur(1.5px); animation-timing-function: step-end; }
   100% { filter: none; }
 }
+
+@media (pointer: coarse) {
+  .classified .g-in { animation-name: resolve-soft; }
+}
+
+@keyframes resolve-soft {
+  0% { opacity: 0; animation-timing-function: step-end; }
+  40% { opacity: .5; filter: blur(1.5px); animation-timing-function: step-end; }
+  100% { opacity: 1; filter: none; }
+}

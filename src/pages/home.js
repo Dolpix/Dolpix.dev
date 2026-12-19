@@ -24,7 +24,7 @@ import { initPixelTabs } from '../home/ui/pixel-tabs.js';
 import { initStill } from '../home/ui/still.js';
 import { entryOver } from '../home/ui/warm-up.js';
 import { endBoot } from '../shared/boot.js';
-import { prefetchAssets } from '../home/ui/prefetch.js';
+import { prefetchAssets, fetchAssets } from '../home/ui/prefetch.js';
 import { onPhone } from '../home/perf/phone.js';
 import { initFps } from '../shared/fps.js';
 
@@ -48,7 +48,7 @@ const booted = endBoot(phone ? [document.fonts.ready, pour?.warm] : [
   floaters,
 ]);
 const entered = initEntry(pour, booted);
-if (phone) entered.then(entryOver).then(() => prefetchAssets($('.boards')));
+if (phone) entered.then(entryOver).then(() => fetchAssets($('.boards')));
 const hud = initHud($('.stage'), pour);
 initPaletteKeys(pour, hud.showPalette);
 initFloaters($('.stage'), floaters, pour, entered);
